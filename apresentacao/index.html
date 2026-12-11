@@ -70,6 +70,17 @@
   .tag.gen { background: #efe9ff; color: #5b3fd0; } .tag.pred { background: #e6f1ff; color: #1f63b5; } .tag.dado { background: #eaf6ef; color: #1d7a46; }
   .flow .fs p { font-size: 17px; }
   .flow .ar { align-self: center; font-size: 26px; color: var(--ink-2); }
+  /* RAG verificável */
+  .steps5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; position: relative; }
+  .steps5 .fs { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .steps5 .fs .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-radius: 6px; padding: 2px 7px; margin-bottom: 8px; }
+  .steps5 .fs p { font-size: 15.5px; line-height: 1.4; }
+  .steps5 .fs h3 { font-size: 19px; }
+  .src-link { font-size: 13.5px; color: var(--hl); font-weight: 600; }
+  .ref { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--lav-2); color: var(--navy); font-size: 12px; font-weight: 700; vertical-align: 2px; }
+  .fontes { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 14.5px; color: var(--ink-2); display: grid; gap: 8px; }
+  .rej { color: #9a2b0c; margin: 10px 0 0; }
+  .ok { color: #1d7a46; font-weight: 700; margin: 14px 0 0; }
   /* gráficos */
   .chart svg { width: 100%; height: auto; display: block; }
   .chart text { font-family: inherit; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
@@ -171,14 +182,14 @@
       <div class="hdr"><span class="dot"></span>Assistente de Viabilidade · ilustração</div>
       <div class="msg user">Vou licitar 200 frascos de amoxicilina 250 mg suspensão, R$ 3,20 cada, exclusivo ME/EPP, em SP.</div>
       <div class="msg bot">Entendi:
-        <div class="chips"><span class="chip">amoxicilina</span><span class="chip">250 mg</span><span class="chip">suspensão</span><span class="chip">200 un</span><span class="chip">R$ 640</span><span class="chip">ME/EPP</span><span class="chip">SP</span><span class="chip">histórico do órgão ✓</span></div>
+        <div class="chips"><span class="chip">amoxicilina</span><span class="chip">250 mg</span><span class="chip">suspensão</span><span class="chip">frasco</span><span class="chip">200 un</span><span class="chip">R$ 3,20</span><span class="chip">ME/EPP</span><span class="chip">SP</span></div>
       </div>
-      <div class="msg bot"><span class="badge">RISCO ALTO</span> ~37% de chance de falhar.<br>Produto que costuma falhar + valor baixo.<br><b>Sugestão:</b> juntar em lote ou rever o preço.</div>
+      <div class="msg bot"><span class="badge">RISCO ALTO</span> 31 de 84 itens equivalentes falharam (37%).<br>Preço mediano homologado: R$ 4,10/frasco.<br><span class="src-link">Fontes: 84 itens no PNCP ↗</span></div>
     </div>
     <div class="grid" style="gap:16px">
       <div class="card"><h3>💬 Conversa</h3><p>Descreve a compra como falaria</p></div>
-      <div class="card"><h3>🧾 Preenche</h3><p>O assistente extrai os dados e completa pelo CNPJ</p></div>
-      <div class="card"><h3>📊 Avalia</h3><p>Risco de falha, de deserto e motivos</p></div>
+      <div class="card"><h3>🔎 Busca e calcula</h3><p>Itens equivalentes no PNCP, ao vivo</p></div>
+      <div class="card"><h3>📎 Explica com fonte</h3><p>Cada número com link para o PNCP</p></div>
     </div>
   </div>
   <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
@@ -187,49 +198,40 @@
 <!-- 7. COMO FUNCIONA -->
 <section class="slide">
   <p class="kicker">MVP · como funciona</p>
-  <h2>Duas IAs: uma conversa, outra prevê</h2>
-  <div class="flow">
-    <div class="fs"><span class="tag gen">IA generativa</span><h3>Entende a conversa</h3><p>Extrai remédio, dose, quantidade, preço, ME/EPP, UF</p></div>
-    <div class="ar">→</div>
-    <div class="fs"><span class="tag pred">IA preditiva</span><h3>Calcula o risco</h3><p>Modelo treinado com 115 mil itens reais + motivos (SHAP)</p></div>
-    <div class="ar">→</div>
-    <div class="fs"><span class="tag dado">Dados públicos</span><h3>Completa o contexto</h3><p>Histórico de falhas do órgão e do produto</p></div>
+  <h2>Análise com IA + RAG verificável</h2>
+  <div class="steps5">
+    <div class="fs"><div class="step-n">1</div><span class="tag gen">IA · embeddings</span><h3>Busca (RAG)</h3><p>Consulta ao vivo no PNCP. Acha itens equivalentes, na mesma unidade, e lê os editais</p></div>
+    <div class="fs"><div class="step-n">2</div><span class="tag pred">Python</span><h3>Cálculo</h3><p>Taxa de insucesso, preço mediano e nível de risco. <b>A IA não faz contas</b></p></div>
+    <div class="fs"><div class="step-n">3</div><span class="tag dado">Regras</span><h3>Fatos com fonte</h3><p>Prazos, garantias e exigências dos editais, com a frase original e o link</p></div>
+    <div class="fs"><div class="step-n">4</div><span class="tag gen">IA local · Gemma 3</span><h3>Redação</h3><p>Escreve a síntese só com fatos já verificados</p></div>
+    <div class="fs"><div class="step-n">5</div><span class="tag pred">Código</span><h3>Verificação</h3><p>Rejeita número inventado, fonte inexistente ou afirmação de causa</p></div>
   </div>
-  <div class="quote" style="margin-top:30px">→ <b>Demonstração ao vivo</b></div>
+  <div class="quote" style="margin-top:26px">A IA <b>sugere e redige</b>. O código <b>calcula e confere</b>. Tudo tem <b>fonte no PNCP</b>.</div>
   <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
 </section>
 
-<!-- 8. RESULTADO DO MODELO -->
+<!-- 8. VERIFICAÇÃO -->
 <section class="slide">
-  <p class="kicker">A IA preditiva · teste em julho/2026</p>
-  <h2>Os 10% de maior risco falham 2,6x mais que a média</h2>
-  <div class="grid" style="grid-template-columns: 1.5fr 1fr; align-items:start">
-    <div class="card chart" id="ch-risco"><h3>% de itens que falharam de fato</h3></div>
-    <div class="grid" style="gap:16px">
-      <div class="card tile"><div class="num"><span data-k="auc_falha"></span></div><div class="lbl">ROC-AUC para falha<br>deserto: <b><span data-k="auc_deserto"></span></b></div></div>
-      <div class="card"><p>Outros portais, sem treinar com eles: falha <b>0,676</b> · deserto <b>0,806</b></p><p class="small" style="margin-top:6px">47% dos itens deles ainda aparecem "em andamento"</p></div>
+  <p class="kicker">Por que confiar</p>
+  <h2>Cada frase da resposta tem fonte</h2>
+  <div class="grid" style="grid-template-columns: 1.4fr 1fr; align-items:start">
+    <div class="card">
+      <p class="small" style="text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Síntese · ilustração</p>
+      <p>Em 84 itens equivalentes, <b>37% falharam</b> <span class="ref">1</span>. O preço mediano homologado foi <b>R$ 4,10 por frasco</b> <span class="ref">2</span>. Doze editais exigem <b>entrega em até 5 dias</b> <span class="ref">3</span>.</p>
+      <div class="fontes">
+        <div><span class="ref">1</span> Cálculo em Python sobre 84 itens · PNCP ↗</div>
+        <div><span class="ref">2</span> Mediana de 53 itens homologados · PNCP ↗</div>
+        <div><span class="ref">3</span> “…prazo de entrega de até 5 (cinco) dias…” · edital no PNCP ↗</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>A síntese é rejeitada se tiver</h3>
+      <p class="rej">✗ número que não veio do cálculo</p>
+      <p class="rej">✗ fonte que não existe</p>
+      <p class="rej">✗ afirmação de causa<br><span class="small">(o PNCP não informa o motivo da falha)</span></p>
+      <p class="ok">✓ aprovada → vai para o comprador</p>
     </div>
   </div>
-  <p class="small" style="position:relative;margin-top:16px">LightGBM · treino mar–mai, teste jul · 7.724 itens · compras nunca divididas · ROC-AUC: 0,5 = chute, 1 = perfeito.</p>
-  <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
-</section>
-
-<!-- 8b. O QUE A IA APRENDEU -->
-<section class="slide">
-  <p class="kicker">O que a IA aprendeu</p>
-  <h2>O histórico é o que mais pesa</h2>
-  <div class="grid g2" style="align-items:start">
-    <table class="t">
-      <tr><th>O modelo usa</th><th>ROC-AUC</th></tr>
-      <tr><td>Só o item</td><td>0,689</td></tr>
-      <tr><td>+ dados da compra</td><td>0,700</td></tr>
-      <tr class="us"><td>+ histórico</td><td>0,757</td></tr>
-    </table>
-    <div class="card"><h3>Maiores sinais de risco</h3>
-      <p>1. Órgão que já teve falhas<br>2. Produto que costuma falhar<br>3. Tamanho da compra<br>4. Preço estimado × preço típico</p>
-    </div>
-  </div>
-  <p class="small" style="position:relative;margin-top:16px">Histórico calculado só com meses anteriores ao teste.</p>
   <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
 </section>
 
@@ -238,7 +240,7 @@
   <p class="kicker">Mercado</p>
   <h2>Já pagam por preço. Ninguém prevê falha.</h2>
   <table class="t">
-    <tr><th>Ferramenta</th><th>Preço</th><th>Prevê falha?</th></tr>
+    <tr><th>Ferramenta</th><th>Preço</th><th>Mostra risco de falha?</th></tr>
     <tr><td>Banco de Preços</td><td>R$ 12,3–12,75 mil/ano</td><td>Não</td></tr>
     <tr><td>Banco de Preços em Saúde</td><td>gratuito</td><td>Não</td></tr>
     <tr><td>Pesquisa de Preços (Compras.gov.br)</td><td>gratuito</td><td>Não</td></tr>
@@ -278,11 +280,11 @@
   <p class="kicker">De onde veio o dado</p>
   <h2>Fonte, recorte e limitação</h2>
   <div class="grid g3">
-    <div class="card"><h3>Fonte</h3><p>Dados abertos Compras.gov.br/PNCP + API do PNCP (outros portais)</p></div>
-    <div class="card"><h3>Recorte</h3><p>Pregões de medicamentos, mar–jul/2026 · baixados em 11/12/2026</p></div>
-    <div class="card"><h3>Limitação</h3><p>Só orçamento <b>não sigiloso</b>: 60% das compras ficam fora</p></div>
+    <div class="card"><h3>Fonte</h3><p>API do PNCP (ao vivo) + dados abertos Compras.gov.br/PNCP</p></div>
+    <div class="card"><h3>Recorte</h3><p>Pregões de medicamentos · análise de mar–set/2026, feita em 11/12/2026</p></div>
+    <div class="card"><h3>Limitação</h3><p>O PNCP <b>não informa o motivo</b> da falha, e nem todo portal atualiza o resultado</p></div>
   </div>
-  <p class="small" style="position:relative;margin-top:18px">Sem dados pessoais. Órgão sem histórico recebe nota menos precisa. O PNCP não informa o motivo da falha.</p>
+  <p class="small" style="position:relative;margin-top:18px">Sem dados pessoais. A busca depende da descrição do item; poucos itens equivalentes = risco menos confiável.</p>
   <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
 </section>
 
@@ -292,10 +294,10 @@
   <h2>O que a IA fez e para onde vamos</h2>
   <div class="grid g3">
     <div class="card"><h3>Kiro</h3><p>Escreveu o código</p></div>
-    <div class="card"><h3>IA de consulta</h3><p>Exploração e pesquisa</p></div>
-    <div class="card"><h3>Time</h3><p>Problema, recorte, validação e negócio</p></div>
+    <div class="card"><h3>IA de consulta</h3><p>Exploração dos dados e pesquisa</p></div>
+    <div class="card"><h3>Time</h3><p>Problema, recorte, regras de verificação e negócio</p></div>
   </div>
-  <div class="card" style="margin-top:20px"><h3>Próximos passos</h3><p>Plano B com atas para adesão · orçamento sigiloso · todos os portais · piloto com 1 consórcio · integração ao 1Doc</p></div>
+  <div class="card" style="margin-top:20px"><h3>Próximos passos</h3><p>Plano B com atas para adesão · outros setores · piloto com 1 consórcio · integração ao 1Doc</p></div>
   <div class="quote" style="margin-top:20px">Saber <b>antes</b> do edital o que vai falhar.</div>
   <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
 </section>
@@ -307,15 +309,8 @@
 <script>
 /* ===== NÚMEROS PARA ATUALIZAR (resultados do LightGBM em metricas.json) ===== */
 const NUMEROS = {
-  time:        '10',
-  auc_falha:   '0,757',
-  auc_deserto: '0,812'
+  time:        '10'
 };
-const RISCO = [ // LightGBM com histórico, teste jul/2026
-  { label: '10% maior risco', v: 59.1, hl: true },
-  { label: 'Média',           v: 22.5 },
-  { label: '10% menor risco', v: 3.0 }
-];
 
 /* ===== dados dos gráficos ===== */
 const SETORES = [
@@ -428,23 +423,6 @@ function hover(hit, p, t) {
     });
   });
   dataTable(box, ['Valor', 'Aberto', 'Exclusivo ME/EPP'], MEEPP.map(d => [d.label, fmt(d.aberto), fmt(d.excl)]));
-})();
-
-(function () { // risco do modelo
-  const box = document.getElementById('ch-risco');
-  const W = 620, labelW = 160, valW = 70, barH = 44, gap = 20, top = 8;
-  const H = top + RISCO.length * (barH + gap);
-  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Falha real por faixa de risco prevista' }, box);
-  const max = 65, plotW = W - labelW - valW, sx = v => labelW + (v / max) * plotW;
-  RISCO.forEach((d, i) => {
-    const y = top + i * (barH + gap);
-    el('text', { x: labelW - 10, y: y + barH / 2 + 6, 'text-anchor': 'end', 'font-size': 17, fill: '#191919', 'font-weight': d.hl ? 600 : 400 }, svg, d.label);
-    const p = el('path', { d: barPath(labelW, y, sx(d.v) - labelW, barH, 4), fill: d.hl ? 'var(--hl)' : 'var(--neutral)' }, svg);
-    el('text', { x: sx(d.v) + 8, y: y + barH / 2 + 7, 'font-size': 20, fill: '#191919', 'font-weight': 700 }, svg, fmt(d.v));
-    const hit = el('rect', { x: labelW, y: y - gap / 2, width: plotW + valW, height: barH + gap, fill: 'transparent' }, svg);
-    hover(hit, p, `<b>${d.label}</b><br>${fmt(d.v)} dos itens falharam`);
-  });
-  dataTable(box, ['Faixa prevista', '% falha real'], RISCO.map(d => [d.label, fmt(d.v)]));
 })();
 
 /* ===== navegação ===== */
