@@ -1,0 +1,1825 @@
+{
+  "proibidas": [
+    "data_atualizacao_pncp",
+    "data_resultado",
+    "existe_resultado",
+    "orcamento_sigiloso",
+    "situacao_compra_item",
+    "tem_resultado",
+    "valor_total_homologado",
+    "valor_unitario_resultado"
+  ],
+  "conjuntos": {
+    "base": [
+      "log_valor_total",
+      "log_valor_unit",
+      "log_qtd",
+      "n_itens_compra",
+      "dias_ate_abertura",
+      "mes",
+      "tem_dose",
+      "unidade",
+      "beneficio",
+      "criterio",
+      "forma",
+      "srp",
+      "esfera",
+      "regiao"
+    ],
+    "+compra": [
+      "log_valor_total",
+      "log_valor_unit",
+      "log_qtd",
+      "n_itens_compra",
+      "dias_ate_abertura",
+      "mes",
+      "tem_dose",
+      "log_valor_compra",
+      "peso_item",
+      "dias_propostas",
+      "pct_margem",
+      "unidade",
+      "beneficio",
+      "criterio",
+      "forma",
+      "srp",
+      "esfera",
+      "regiao",
+      "modo_disputa",
+      "poder",
+      "amparo",
+      "margem"
+    ],
+    "+historico": [
+      "log_valor_total",
+      "log_valor_unit",
+      "log_qtd",
+      "n_itens_compra",
+      "dias_ate_abertura",
+      "mes",
+      "tem_dose",
+      "log_valor_compra",
+      "peso_item",
+      "dias_propostas",
+      "pct_margem",
+      "hist_orgao",
+      "n_hist_orgao",
+      "hist_produto",
+      "n_hist_produto",
+      "preco_rel",
+      "unidade",
+      "beneficio",
+      "criterio",
+      "forma",
+      "srp",
+      "esfera",
+      "regiao",
+      "modo_disputa",
+      "poder",
+      "amparo",
+      "margem"
+    ]
+  },
+  "modelos": {
+    "y_falha": {
+      "base": {
+        "LogReg": {
+          "ajuste": {
+            "C": 10.0,
+            "roc_auc_validacao": 0.6621480734438726
+          },
+          "teste jul": {
+            "n": 7724,
+            "taxa_base": 0.22488348006214395,
+            "roc_auc": 0.6614362783151636,
+            "pr_auc": 0.3780397532779596,
+            "pos_top10": 0.5239327296248383,
+            "pos_bottom10": 0.12419146183699871
+          },
+          "teste jul esfera M": {
+            "n": 3848,
+            "taxa_base": 0.18711018711018712,
+            "roc_auc": 0.6388495932793408,
+            "pr_auc": 0.3190859997842521,
+            "pos_top10": 0.37662337662337664,
+            "pos_bottom10": 0.13506493506493505
+          },
+          "teste jul esfera E": {
+            "n": 1834,
+            "taxa_base": 0.23827699018538714,
+            "roc_auc": 0.6816322652824212,
+            "pr_auc": 0.3926373044324941,
+            "pos_top10": 0.47282608695652173,
+            "pos_bottom10": 0.16304347826086957
+          },
+          "teste jul esfera F": {
+            "n": 1907,
+            "taxa_base": 0.281069743051914,
+            "roc_auc": 0.6701251673797315,
+            "pr_auc": 0.45701941546172675,
+            "pos_top10": 0.5654450261780105,
+            "pos_bottom10": 0.06282722513089005
+          },
+          "jul API": {
+            "n": 54823,
+            "taxa_base": 0.1140762088904292,
+            "roc_auc": 0.6481930141579408,
+            "pr_auc": 0.21924646084097055,
+            "pos_top10": 0.28196242932701077,
+            "pos_bottom10": 0.09775670253510851
+          },
+          "extra ago-set*": {
+            "n": 13774,
+            "taxa_base": 0.2941774357485117,
+            "roc_auc": 0.6338663639910133,
+            "pr_auc": 0.4154153720936472,
+            "pos_top10": 0.5007256894049347,
+            "pos_bottom10": 0.15602322206095792
+          }
+        },
+        "LightGBM": {
+          "ajuste": {
+            "best_iteration": 55,
+            "roc_auc_validacao": 0.6670851523323985,
+            "importancia_gain_pct": {
+              "n_itens_compra": 28.1,
+              "esfera": 16.6,
+              "dias_ate_abertura": 14.3,
+              "log_qtd": 14.1,
+              "regiao": 6.3,
+              "log_valor_total": 5.7,
+              "unidade": 3.4,
+              "beneficio": 3.4,
+              "log_valor_unit": 3.0,
+              "mes": 2.2,
+              "srp": 1.2,
+              "tem_dose": 1.2,
+              "forma": 0.4,
+              "criterio": 0.0
+            }
+          },
+          "teste jul": {
+            "n": 7724,
+            "taxa_base": 0.22488348006214395,
+            "roc_auc": 0.689480729644608,
+            "pr_auc": 0.38585479648748633,
+            "pos_top10": 0.45666235446313064,
+            "pos_bottom10": 0.11210191082802548
+          },
+          "teste jul esfera M": {
+            "n": 3848,
+            "taxa_base": 0.18711018711018712,
+            "roc_auc": 0.6419943520886615,
+            "pr_auc": 0.3098843416308117,
+            "pos_top10": 0.38961038961038963,
+            "pos_bottom10": 0.05641025641025641
+          },
+          "teste jul esfera E": {
+            "n": 1834,
+            "taxa_base": 0.23827699018538714,
+            "roc_auc": 0.752098727413598,
+            "pr_auc": 0.4677285198857434,
+            "pos_top10": 0.5,
+            "pos_bottom10": 0.09239130434782608
+          },
+          "teste jul esfera F": {
+            "n": 1907,
+            "taxa_base": 0.281069743051914,
+            "roc_auc": 0.6929085426260383,
+            "pr_auc": 0.4062749671623863,
+            "pos_top10": 0.43455497382198954,
+            "pos_bottom10": 0.050761421319796954
+          },
+          "jul API": {
+            "n": 54823,
+            "taxa_base": 0.1140762088904292,
+            "roc_auc": 0.6914488553017353,
+            "pr_auc": 0.23078846903316036,
+            "pos_top10": 0.29254057997446653,
+            "pos_bottom10": 0.056253413435281265
+          },
+          "extra ago-set*": {
+            "n": 13774,
+            "taxa_base": 0.2941774357485117,
+            "roc_auc": 0.6511704684402093,
+            "pr_auc": 0.424616771677077,
+            "pos_top10": 0.49927431059506533,
+            "pos_bottom10": 0.13642960812772134
+          }
+        }
+      },
+      "+compra": {
+        "LogReg": {
+          "ajuste": {
+            "C": 10.0,
+            "roc_auc_validacao": 0.6628071308379491
+          },
+          "teste jul": {
+            "n": 7724,
+            "taxa_base": 0.22488348006214395,
+            "roc_auc": 0.6831454718768424,
+            "pr_auc": 0.40452380821107825,
+            "pos_top10": 0.5304010349288486,
+            "pos_bottom10": 0.0944372574385511
+          },
+          "teste jul esfera M": {
+            "n": 3848,
+            "taxa_base": 0.18711018711018712,
+            "roc_auc": 0.6710808734725774,
+            "pr_auc": 0.34130320968724676,
+            "pos_top10": 0.38441558441558443,
+            "pos_bottom10": 0.05714285714285714
+          },
+          "teste jul esfera E": {
+            "n": 1834,
+            "taxa_base": 0.23827699018538714,
+            "roc_auc": 0.6732111471295962,
+            "pr_auc": 0.40234927129655207,
+            "pos_top10": 0.4782608695652174,
+            "pos_bottom10": 0.15217391304347827
+          },
+          "teste jul esfera F": {
+            "n": 1907,
+            "taxa_base": 0.281069743051914,
+            "roc_auc": 0.7058682245228997,
+            "pr_auc": 0.4955275758338025,
+            "pos_top10": 0.643979057591623,
+            "pos_bottom10": 0.06806282722513089
+          },
+          "jul API": {
+            "n": 54823,
+            "taxa_base": 0.1140762088904292,
+            "roc_auc": 0.6569034780864873,
+            "pr_auc": 0.2291576697499366,
+            "pos_top10": 0.2812329016961517,
+            "pos_bottom10": 0.07860660222505927
+          },
+          "extra ago-set*": {
+            "n": 13774,
+            "taxa_base": 0.2941774357485117,
+            "roc_auc": 0.6346385209718628,
+            "pr_auc": 0.4249551866651122,
+            "pos_top10": 0.532656023222061,
+            "pos_bottom10": 0.137155297532656
+          }
+        },
+        "LightGBM": {
+          "ajuste": {
+            "best_iteration": 56,
+            "roc_auc_validacao": 0.659918297659485,
+            "importancia_gain_pct": {
+              "n_itens_compra": 24.4,
+              "esfera": 14.1,
+              "log_valor_compra": 13.1,
+              "log_qtd": 12.1,
+              "dias_ate_abertura": 8.3,
+              "dias_propostas": 6.0,
+              "regiao": 3.8,
+              "log_valor_total": 3.7,
+              "beneficio": 3.0,
+              "unidade": 3.0,
+              "peso_item": 2.8,
+              "log_valor_unit": 1.7,
+              "mes": 1.1,
+              "srp": 0.7,
+              "tem_dose": 0.6,
+              "poder": 0.5,
+              "modo_disputa": 0.5,
+              "amparo": 0.2,
+              "forma": 0.2,
+              "pct_margem": 0.1,
+              "margem": 0.1,
+              "criterio": 0.0
+            }
+          },
+          "teste jul": {
+            "n": 7724,
+            "taxa_base": 0.22488348006214395,
+            "roc_auc": 0.7000650709429055,
+            "pr_auc": 0.4042967232799881,
+            "pos_top10": 0.5019404915912031,
+            "pos_bottom10": 0.08020698576972833
+          },
+          "teste jul esfera M": {
+            "n": 3848,
+            "taxa_base": 0.18711018711018712,
+            "roc_auc": 0.6863462187411196,
+            "pr_auc": 0.3397682484813272,
+            "pos_top10": 0.43005181347150256,
+            "pos_bottom10": 0.012953367875647668
+          },
+          "teste jul esfera E": {
+            "n": 1834,
+            "taxa_base": 0.23827699018538714,
+            "roc_auc": 0.7599661910370211,
+            "pr_auc": 0.48576566655692227,
+            "pos_top10": 0.5597826086956522,
+            "pos_bottom10": 0.07065217391304347
+          },
+          "teste jul esfera F": {
+            "n": 1907,
+            "taxa_base": 0.281069743051914,
+            "roc_auc": 0.6739191079612876,
+            "pr_auc": 0.4217754107960983,
+            "pos_top10": 0.44502617801047123,
+            "pos_bottom10": 0.09424083769633508
+          },
+          "jul API": {
+            "n": 54823,
+            "taxa_base": 0.1140762088904292,
+            "roc_auc": 0.6739986929273662,
+            "pr_auc": 0.2197635863645588,
+            "pos_top10": 0.28360386649644354,
+            "pos_bottom10": 0.05578775213519898
+          },
+          "extra ago-set*": {
+            "n": 13774,
+            "taxa_base": 0.2941774357485117,
+            "roc_auc": 0.6520690420745083,
+            "pr_auc": 0.42890521851325014,
+            "pos_top10": 0.5018129079042785,
+            "pos_bottom10": 0.16182873730043543
+          }
+        }
+      },
+      "+historico": {
+        "LogReg": {
+          "ajuste": {
+            "C": 0.01,
+            "roc_auc_validacao": 0.731765481553395
+          },
+          "teste jul": {
+            "n": 7724,
+            "taxa_base": 0.22488348006214395,
+            "roc_auc": 0.7699788805509231,
+            "pr_auc": 0.4889439860520147,
+            "pos_top10": 0.5937904269081501,
+            "pos_bottom10": 0.02069857697283312
+          },
+          "teste jul esfera M": {
+            "n": 3848,
+            "taxa_base": 0.18711018711018712,
+            "roc_auc": 0.7791142725206024,
+            "pr_auc": 0.438726468092416,
+            "pos_top10": 0.4987012987012987,
+            "pos_bottom10": 0.02077922077922078
+          },
+          "teste jul esfera E": {
+            "n": 1834,
+            "taxa_base": 0.23827699018538714,
+            "roc_auc": 0.8074363338241967,
+            "pr_auc": 0.5510563102577934,
+            "pos_top10": 0.6793478260869565,
+            "pos_bottom10": 0.016304347826086956
+          },
+          "teste jul esfera F": {
+            "n": 1907,
+            "taxa_base": 0.281069743051914,
+            "roc_auc": 0.7295891984279913,
+            "pr_auc": 0.5209884058428483,
+            "pos_top10": 0.6282722513089005,
+            "pos_bottom10": 0.02617801047120419
+          },
+          "jul API": {
+            "n": 54823,
+            "taxa_base": 0.1140762088904292,
+            "roc_auc": 0.7055480259481098,
+            "pr_auc": 0.2579422584060313,
+            "pos_top10": 0.3248221776399781,
+            "pos_bottom10": 0.06091555717672807
+          },
+          "extra ago-set*": {
+            "n": 13774,
+            "taxa_base": 0.2941774357485117,
+            "roc_auc": 0.6981995196979485,
+            "pr_auc": 0.49519210661712243,
+            "pos_top10": 0.5965166908563135,
+            "pos_bottom10": 0.08853410740203194
+          }
+        },
+        "LightGBM": {
+          "ajuste": {
+            "best_iteration": 69,
+            "roc_auc_validacao": 0.7340053496472393,
+            "importancia_gain_pct": {
+              "hist_orgao": 20.2,
+              "hist_produto": 17.6,
+              "n_itens_compra": 11.3,
+              "log_valor_compra": 8.1,
+              "log_qtd": 6.9,
+              "log_valor_total": 5.8,
+              "n_hist_orgao": 5.2,
+              "preco_rel": 4.9,
+              "dias_ate_abertura": 3.4,
+              "beneficio": 2.1,
+              "regiao": 2.1,
+              "n_hist_produto": 2.1,
+              "esfera": 2.0,
+              "unidade": 1.9,
+              "peso_item": 1.8,
+              "dias_propostas": 1.5,
+              "srp": 1.1,
+              "mes": 0.5,
+              "modo_disputa": 0.5,
+              "log_valor_unit": 0.4,
+              "poder": 0.3,
+              "forma": 0.2,
+              "tem_dose": 0.1,
+              "pct_margem": 0.0,
+              "amparo": 0.0,
+              "criterio": 0.0,
+              "margem": 0.0
+            }
+          },
+          "teste jul": {
+            "n": 7724,
+            "taxa_base": 0.22488348006214395,
+            "roc_auc": 0.7573421169009538,
+            "pr_auc": 0.48880544092763945,
+            "pos_top10": 0.5912031047865459,
+            "pos_bottom10": 0.029754204398447608
+          },
+          "teste jul esfera M": {
+            "n": 3848,
+            "taxa_base": 0.18711018711018712,
+            "roc_auc": 0.7572212897840297,
+            "pr_auc": 0.42141992548278046,
+            "pos_top10": 0.4597402597402597,
+            "pos_bottom10": 0.012987012987012988
+          },
+          "teste jul esfera E": {
+            "n": 1834,
+            "taxa_base": 0.23827699018538714,
+            "roc_auc": 0.8142063165757286,
+            "pr_auc": 0.5675468065914091,
+            "pos_top10": 0.6739130434782609,
+            "pos_bottom10": 0.059782608695652176
+          },
+          "teste jul esfera F": {
+            "n": 1907,
+            "taxa_base": 0.281069743051914,
+            "roc_auc": 0.6999704704050862,
+            "pr_auc": 0.5026889333471852,
+            "pos_top10": 0.6544502617801047,
+            "pos_bottom10": 0.09947643979057591
+          },
+          "jul API": {
+            "n": 54823,
+            "taxa_base": 0.1140762088904292,
+            "roc_auc": 0.6761055863982274,
+            "pr_auc": 0.24972302803188257,
+            "pos_top10": 0.3072574762946754,
+            "pos_bottom10": 0.06378713322398397
+          },
+          "extra ago-set*": {
+            "n": 13774,
+            "taxa_base": 0.2941774357485117,
+            "roc_auc": 0.7151788501181818,
+            "pr_auc": 0.5094570363511304,
+            "pos_top10": 0.5979680696661829,
+            "pos_bottom10": 0.07402031930333818
+          }
+        }
+      }
+    },
+    "y_deserto": {
+      "base": {
+        "LogReg": {
+          "ajuste": {
+            "C": 10.0,
+            "roc_auc_validacao": 0.7596950770182619
+          },
+          "teste jul": {
+            "n": 6733,
+            "taxa_base": 0.11079756423585325,
+            "roc_auc": 0.7178203578710083,
+            "pr_auc": 0.23186907761858666,
+            "pos_top10": 0.2952522255192878,
+            "pos_bottom10": 0.011869436201780416
+          },
+          "teste jul esfera M": {
+            "n": 3439,
+            "taxa_base": 0.09043326548415237,
+            "roc_auc": 0.7602281231239875,
+            "pr_auc": 0.20353291327899484,
+            "pos_top10": 0.23837209302325582,
+            "pos_bottom10": 0.011627906976744186
+          },
+          "teste jul esfera E": {
+            "n": 1589,
+            "taxa_base": 0.12083071113908118,
+            "roc_auc": 0.777600065616798,
+            "pr_auc": 0.2732817198344413,
+            "pos_top10": 0.3270440251572327,
+            "pos_bottom10": 0.025157232704402517
+          },
+          "teste jul esfera F": {
+            "n": 1603,
+            "taxa_base": 0.14472863381160325,
+            "roc_auc": 0.6591888000201213,
+            "pr_auc": 0.2866627627552527,
+            "pos_top10": 0.39751552795031053,
+            "pos_bottom10": 0.031055900621118012
+          },
+          "jul API": {
+            "n": 51091,
+            "taxa_base": 0.04936290148949913,
+            "roc_auc": 0.7601155988433372,
+            "pr_auc": 0.14699834126928735,
+            "pos_top10": 0.1700587084148728,
+            "pos_bottom10": 0.0070450097847358124
+          },
+          "extra ago-set*": {
+            "n": 11951,
+            "taxa_base": 0.18651158898836917,
+            "roc_auc": 0.6915435052282064,
+            "pr_auc": 0.332428481203915,
+            "pos_top10": 0.39297658862876256,
+            "pos_bottom10": 0.0451505016722408
+          }
+        },
+        "LightGBM": {
+          "ajuste": {
+            "best_iteration": 56,
+            "roc_auc_validacao": 0.7901136427259776,
+            "importancia_gain_pct": {
+              "n_itens_compra": 24.9,
+              "esfera": 19.1,
+              "log_qtd": 14.8,
+              "dias_ate_abertura": 13.2,
+              "log_valor_total": 8.4,
+              "log_valor_unit": 4.3,
+              "unidade": 4.0,
+              "regiao": 3.9,
+              "beneficio": 2.9,
+              "mes": 2.0,
+              "tem_dose": 1.8,
+              "forma": 0.4,
+              "srp": 0.4,
+              "criterio": 0.0
+            }
+          },
+          "teste jul": {
+            "n": 6733,
+            "taxa_base": 0.11079756423585325,
+            "roc_auc": 0.7163257209207976,
+            "pr_auc": 0.23809686276722059,
+            "pos_top10": 0.27002967359050445,
+            "pos_bottom10": 0.00741839762611276
+          },
+          "teste jul esfera M": {
+            "n": 3439,
+            "taxa_base": 0.09043326548415237,
+            "roc_auc": 0.78525104645521,
+            "pr_auc": 0.26382611083162955,
+            "pos_top10": 0.2703488372093023,
+            "pos_bottom10": 0.005509641873278237
+          },
+          "teste jul esfera E": {
+            "n": 1589,
+            "taxa_base": 0.12083071113908118,
+            "roc_auc": 0.7311724528752088,
+            "pr_auc": 0.2807980786504223,
+            "pos_top10": 0.3270440251572327,
+            "pos_bottom10": 0.012578616352201259
+          },
+          "teste jul esfera F": {
+            "n": 1603,
+            "taxa_base": 0.14472863381160325,
+            "roc_auc": 0.6128942503584094,
+            "pr_auc": 0.26249133138693564,
+            "pos_top10": 0.2981366459627329,
+            "pos_bottom10": 0.08695652173913043
+          },
+          "jul API": {
+            "n": 51091,
+            "taxa_base": 0.04936290148949913,
+            "roc_auc": 0.7760943051350917,
+            "pr_auc": 0.1583136929436182,
+            "pos_top10": 0.19099804305283757,
+            "pos_bottom10": 0.009914463452566096
+          },
+          "extra ago-set*": {
+            "n": 11951,
+            "taxa_base": 0.18651158898836917,
+            "roc_auc": 0.7046366558749568,
+            "pr_auc": 0.35442562248957205,
+            "pos_top10": 0.4090150250417362,
+            "pos_bottom10": 0.028428093645484948
+          }
+        }
+      },
+      "+compra": {
+        "LogReg": {
+          "ajuste": {
+            "C": 10.0,
+            "roc_auc_validacao": 0.7682495983241875
+          },
+          "teste jul": {
+            "n": 6733,
+            "taxa_base": 0.11079756423585325,
+            "roc_auc": 0.7339238367669718,
+            "pr_auc": 0.2376348749734728,
+            "pos_top10": 0.28338278931750743,
+            "pos_bottom10": 0.00741839762611276
+          },
+          "teste jul esfera M": {
+            "n": 3439,
+            "taxa_base": 0.09043326548415237,
+            "roc_auc": 0.7785575365334166,
+            "pr_auc": 0.21391379791356485,
+            "pos_top10": 0.24709302325581395,
+            "pos_bottom10": 0.0029069767441860465
+          },
+          "teste jul esfera E": {
+            "n": 1589,
+            "taxa_base": 0.12083071113908118,
+            "roc_auc": 0.7758403424003817,
+            "pr_auc": 0.28779299578667056,
+            "pos_top10": 0.34591194968553457,
+            "pos_bottom10": 0.006289308176100629
+          },
+          "teste jul esfera F": {
+            "n": 1603,
+            "taxa_base": 0.14472863381160325,
+            "roc_auc": 0.647556213687467,
+            "pr_auc": 0.2642138804600199,
+            "pos_top10": 0.34782608695652173,
+            "pos_bottom10": 0.037267080745341616
+          },
+          "jul API": {
+            "n": 51091,
+            "taxa_base": 0.04936290148949913,
+            "roc_auc": 0.763179717389564,
+            "pr_auc": 0.14837463421204672,
+            "pos_top10": 0.17181996086105675,
+            "pos_bottom10": 0.004892367906066536
+          },
+          "extra ago-set*": {
+            "n": 11951,
+            "taxa_base": 0.18651158898836917,
+            "roc_auc": 0.6947523614998531,
+            "pr_auc": 0.3498518725704498,
+            "pos_top10": 0.4289297658862876,
+            "pos_bottom10": 0.03678929765886288
+          }
+        },
+        "LightGBM": {
+          "ajuste": {
+            "best_iteration": 74,
+            "roc_auc_validacao": 0.788038600465893,
+            "importancia_gain_pct": {
+              "n_itens_compra": 20.4,
+              "esfera": 15.7,
+              "log_qtd": 12.7,
+              "log_valor_compra": 11.8,
+              "dias_ate_abertura": 8.2,
+              "dias_propostas": 6.9,
+              "log_valor_total": 4.7,
+              "peso_item": 3.5,
+              "beneficio": 3.0,
+              "log_valor_unit": 2.9,
+              "unidade": 2.9,
+              "regiao": 1.9,
+              "modo_disputa": 1.3,
+              "mes": 1.3,
+              "tem_dose": 1.0,
+              "forma": 0.4,
+              "poder": 0.4,
+              "srp": 0.4,
+              "pct_margem": 0.4,
+              "amparo": 0.0,
+              "criterio": 0.0,
+              "margem": 0.0
+            }
+          },
+          "teste jul": {
+            "n": 6733,
+            "taxa_base": 0.11079756423585325,
+            "roc_auc": 0.7544626404573627,
+            "pr_auc": 0.29374092260466106,
+            "pos_top10": 0.3486646884272997,
+            "pos_bottom10": 0.004418262150220913
+          },
+          "teste jul esfera M": {
+            "n": 3439,
+            "taxa_base": 0.09043326548415237,
+            "roc_auc": 0.7933975666318533,
+            "pr_auc": 0.29320980368638255,
+            "pos_top10": 0.3226744186046512,
+            "pos_bottom10": 0.005698005698005698
+          },
+          "teste jul esfera E": {
+            "n": 1589,
+            "taxa_base": 0.12083071113908118,
+            "roc_auc": 0.7867006680983059,
+            "pr_auc": 0.32631139389400804,
+            "pos_top10": 0.3333333333333333,
+            "pos_bottom10": 0.0125
+          },
+          "teste jul esfera F": {
+            "n": 1603,
+            "taxa_base": 0.14472863381160325,
+            "roc_auc": 0.6824854121079504,
+            "pr_auc": 0.3572998487703031,
+            "pos_top10": 0.391812865497076,
+            "pos_bottom10": 0.08641975308641975
+          },
+          "jul API": {
+            "n": 51091,
+            "taxa_base": 0.04936290148949913,
+            "roc_auc": 0.7858970647137573,
+            "pr_auc": 0.1587783499414041,
+            "pos_top10": 0.1917808219178082,
+            "pos_bottom10": 0.0009507510933637574
+          },
+          "extra ago-set*": {
+            "n": 11951,
+            "taxa_base": 0.18651158898836917,
+            "roc_auc": 0.7174224970556528,
+            "pr_auc": 0.38440400025880145,
+            "pos_top10": 0.4578111946532999,
+            "pos_bottom10": 0.03341687552213868
+          }
+        }
+      },
+      "+historico": {
+        "LogReg": {
+          "ajuste": {
+            "C": 10.0,
+            "roc_auc_validacao": 0.8444495217498758
+          },
+          "teste jul": {
+            "n": 6733,
+            "taxa_base": 0.11079756423585325,
+            "roc_auc": 0.8159551235003814,
+            "pr_auc": 0.3729188299764459,
+            "pos_top10": 0.4050445103857567,
+            "pos_bottom10": 0.0
+          },
+          "teste jul esfera M": {
+            "n": 3439,
+            "taxa_base": 0.09043326548415237,
+            "roc_auc": 0.8462851867994506,
+            "pr_auc": 0.3785214951940231,
+            "pos_top10": 0.37209302325581395,
+            "pos_bottom10": 0.0
+          },
+          "teste jul esfera E": {
+            "n": 1589,
+            "taxa_base": 0.12083071113908118,
+            "roc_auc": 0.8562917561441183,
+            "pr_auc": 0.4512064284576094,
+            "pos_top10": 0.5220125786163522,
+            "pos_bottom10": 0.006289308176100629
+          },
+          "teste jul esfera F": {
+            "n": 1603,
+            "taxa_base": 0.14472863381160325,
+            "roc_auc": 0.7404864307452401,
+            "pr_auc": 0.36900214458549835,
+            "pos_top10": 0.4472049689440994,
+            "pos_bottom10": 0.024844720496894408
+          },
+          "jul API": {
+            "n": 51091,
+            "taxa_base": 0.04936290148949913,
+            "roc_auc": 0.811766116598035,
+            "pr_auc": 0.20519868590493429,
+            "pos_top10": 0.2181996086105675,
+            "pos_bottom10": 0.003913894324853229
+          },
+          "extra ago-set*": {
+            "n": 11951,
+            "taxa_base": 0.18651158898836917,
+            "roc_auc": 0.7716331420395935,
+            "pr_auc": 0.4658849932833935,
+            "pos_top10": 0.5351170568561873,
+            "pos_bottom10": 0.020903010033444816
+          }
+        },
+        "LightGBM": {
+          "ajuste": {
+            "best_iteration": 121,
+            "roc_auc_validacao": 0.8170110766947722,
+            "importancia_gain_pct": {
+              "hist_orgao": 19.2,
+              "hist_produto": 18.8,
+              "n_itens_compra": 8.3,
+              "log_valor_compra": 7.9,
+              "log_qtd": 6.7,
+              "log_valor_total": 5.9,
+              "n_hist_orgao": 4.7,
+              "dias_propostas": 4.0,
+              "dias_ate_abertura": 3.8,
+              "preco_rel": 3.8,
+              "n_hist_produto": 3.6,
+              "beneficio": 2.2,
+              "esfera": 2.2,
+              "peso_item": 1.9,
+              "log_valor_unit": 1.8,
+              "unidade": 1.6,
+              "regiao": 0.9,
+              "mes": 0.9,
+              "modo_disputa": 0.6,
+              "tem_dose": 0.3,
+              "forma": 0.3,
+              "poder": 0.2,
+              "srp": 0.2,
+              "amparo": 0.1,
+              "pct_margem": 0.1,
+              "criterio": 0.0,
+              "margem": 0.0
+            }
+          },
+          "teste jul": {
+            "n": 6733,
+            "taxa_base": 0.11079756423585325,
+            "roc_auc": 0.8116970146667197,
+            "pr_auc": 0.41033601934188246,
+            "pos_top10": 0.4599406528189911,
+            "pos_bottom10": 0.011869436201780416
+          },
+          "teste jul esfera M": {
+            "n": 3439,
+            "taxa_base": 0.09043326548415237,
+            "roc_auc": 0.8269977220582068,
+            "pr_auc": 0.380731229017408,
+            "pos_top10": 0.36627906976744184,
+            "pos_bottom10": 0.00872093023255814
+          },
+          "teste jul esfera E": {
+            "n": 1589,
+            "taxa_base": 0.12083071113908118,
+            "roc_auc": 0.8690963523025531,
+            "pr_auc": 0.4978155308815484,
+            "pos_top10": 0.4968553459119497,
+            "pos_bottom10": 0.0
+          },
+          "teste jul esfera F": {
+            "n": 1603,
+            "taxa_base": 0.14472863381160325,
+            "roc_auc": 0.740987889534445,
+            "pr_auc": 0.4128767462516868,
+            "pos_top10": 0.5527950310559007,
+            "pos_bottom10": 0.018633540372670808
+          },
+          "jul API": {
+            "n": 51091,
+            "taxa_base": 0.04936290148949913,
+            "roc_auc": 0.8055148541585311,
+            "pr_auc": 0.2151203769935706,
+            "pos_top10": 0.21389432485322896,
+            "pos_bottom10": 0.004500097828213657
+          },
+          "extra ago-set*": {
+            "n": 11951,
+            "taxa_base": 0.18651158898836917,
+            "roc_auc": 0.7566341604824067,
+            "pr_auc": 0.46373803444966705,
+            "pos_top10": 0.5434782608695652,
+            "pos_bottom10": 0.027591973244147156
+          }
+        }
+      }
+    }
+  },
+  "tabela": [
+    {
+      "alvo": "falha",
+      "variaveis": "base",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "todas",
+      "n": 7724,
+      "taxa_base": 22.5,
+      "ROC_AUC": 0.661,
+      "PR_AUC": 0.378,
+      "top10": 52.4,
+      "bottom10": 12.4
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "base",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "M",
+      "n": 3848,
+      "taxa_base": 18.7,
+      "ROC_AUC": 0.639,
+      "PR_AUC": 0.319,
+      "top10": 37.7,
+      "bottom10": 13.5
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "base",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "E",
+      "n": 1834,
+      "taxa_base": 23.8,
+      "ROC_AUC": 0.682,
+      "PR_AUC": 0.393,
+      "top10": 47.3,
+      "bottom10": 16.3
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "base",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "F",
+      "n": 1907,
+      "taxa_base": 28.1,
+      "ROC_AUC": 0.67,
+      "PR_AUC": 0.457,
+      "top10": 56.5,
+      "bottom10": 6.3
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "base",
+      "modelo": "LogReg",
+      "periodo": "jul API",
+      "esfera": "todas",
+      "n": 54823,
+      "taxa_base": 11.4,
+      "ROC_AUC": 0.648,
+      "PR_AUC": 0.219,
+      "top10": 28.2,
+      "bottom10": 9.8
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "base",
+      "modelo": "LogReg",
+      "periodo": "extra ago-set*",
+      "esfera": "todas",
+      "n": 13774,
+      "taxa_base": 29.4,
+      "ROC_AUC": 0.634,
+      "PR_AUC": 0.415,
+      "top10": 50.1,
+      "bottom10": 15.6
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "base",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "todas",
+      "n": 7724,
+      "taxa_base": 22.5,
+      "ROC_AUC": 0.689,
+      "PR_AUC": 0.386,
+      "top10": 45.7,
+      "bottom10": 11.2
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "base",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "M",
+      "n": 3848,
+      "taxa_base": 18.7,
+      "ROC_AUC": 0.642,
+      "PR_AUC": 0.31,
+      "top10": 39.0,
+      "bottom10": 5.6
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "base",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "E",
+      "n": 1834,
+      "taxa_base": 23.8,
+      "ROC_AUC": 0.752,
+      "PR_AUC": 0.468,
+      "top10": 50.0,
+      "bottom10": 9.2
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "base",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "F",
+      "n": 1907,
+      "taxa_base": 28.1,
+      "ROC_AUC": 0.693,
+      "PR_AUC": 0.406,
+      "top10": 43.5,
+      "bottom10": 5.1
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "base",
+      "modelo": "LightGBM",
+      "periodo": "jul API",
+      "esfera": "todas",
+      "n": 54823,
+      "taxa_base": 11.4,
+      "ROC_AUC": 0.691,
+      "PR_AUC": 0.231,
+      "top10": 29.3,
+      "bottom10": 5.6
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "base",
+      "modelo": "LightGBM",
+      "periodo": "extra ago-set*",
+      "esfera": "todas",
+      "n": 13774,
+      "taxa_base": 29.4,
+      "ROC_AUC": 0.651,
+      "PR_AUC": 0.425,
+      "top10": 49.9,
+      "bottom10": 13.6
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+compra",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "todas",
+      "n": 7724,
+      "taxa_base": 22.5,
+      "ROC_AUC": 0.683,
+      "PR_AUC": 0.405,
+      "top10": 53.0,
+      "bottom10": 9.4
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+compra",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "M",
+      "n": 3848,
+      "taxa_base": 18.7,
+      "ROC_AUC": 0.671,
+      "PR_AUC": 0.341,
+      "top10": 38.4,
+      "bottom10": 5.7
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+compra",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "E",
+      "n": 1834,
+      "taxa_base": 23.8,
+      "ROC_AUC": 0.673,
+      "PR_AUC": 0.402,
+      "top10": 47.8,
+      "bottom10": 15.2
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+compra",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "F",
+      "n": 1907,
+      "taxa_base": 28.1,
+      "ROC_AUC": 0.706,
+      "PR_AUC": 0.496,
+      "top10": 64.4,
+      "bottom10": 6.8
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+compra",
+      "modelo": "LogReg",
+      "periodo": "jul API",
+      "esfera": "todas",
+      "n": 54823,
+      "taxa_base": 11.4,
+      "ROC_AUC": 0.657,
+      "PR_AUC": 0.229,
+      "top10": 28.1,
+      "bottom10": 7.9
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+compra",
+      "modelo": "LogReg",
+      "periodo": "extra ago-set*",
+      "esfera": "todas",
+      "n": 13774,
+      "taxa_base": 29.4,
+      "ROC_AUC": 0.635,
+      "PR_AUC": 0.425,
+      "top10": 53.3,
+      "bottom10": 13.7
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+compra",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "todas",
+      "n": 7724,
+      "taxa_base": 22.5,
+      "ROC_AUC": 0.7,
+      "PR_AUC": 0.404,
+      "top10": 50.2,
+      "bottom10": 8.0
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+compra",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "M",
+      "n": 3848,
+      "taxa_base": 18.7,
+      "ROC_AUC": 0.686,
+      "PR_AUC": 0.34,
+      "top10": 43.0,
+      "bottom10": 1.3
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+compra",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "E",
+      "n": 1834,
+      "taxa_base": 23.8,
+      "ROC_AUC": 0.76,
+      "PR_AUC": 0.486,
+      "top10": 56.0,
+      "bottom10": 7.1
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+compra",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "F",
+      "n": 1907,
+      "taxa_base": 28.1,
+      "ROC_AUC": 0.674,
+      "PR_AUC": 0.422,
+      "top10": 44.5,
+      "bottom10": 9.4
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+compra",
+      "modelo": "LightGBM",
+      "periodo": "jul API",
+      "esfera": "todas",
+      "n": 54823,
+      "taxa_base": 11.4,
+      "ROC_AUC": 0.674,
+      "PR_AUC": 0.22,
+      "top10": 28.4,
+      "bottom10": 5.6
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+compra",
+      "modelo": "LightGBM",
+      "periodo": "extra ago-set*",
+      "esfera": "todas",
+      "n": 13774,
+      "taxa_base": 29.4,
+      "ROC_AUC": 0.652,
+      "PR_AUC": 0.429,
+      "top10": 50.2,
+      "bottom10": 16.2
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+historico",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "todas",
+      "n": 7724,
+      "taxa_base": 22.5,
+      "ROC_AUC": 0.77,
+      "PR_AUC": 0.489,
+      "top10": 59.4,
+      "bottom10": 2.1
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+historico",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "M",
+      "n": 3848,
+      "taxa_base": 18.7,
+      "ROC_AUC": 0.779,
+      "PR_AUC": 0.439,
+      "top10": 49.9,
+      "bottom10": 2.1
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+historico",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "E",
+      "n": 1834,
+      "taxa_base": 23.8,
+      "ROC_AUC": 0.807,
+      "PR_AUC": 0.551,
+      "top10": 67.9,
+      "bottom10": 1.6
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+historico",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "F",
+      "n": 1907,
+      "taxa_base": 28.1,
+      "ROC_AUC": 0.73,
+      "PR_AUC": 0.521,
+      "top10": 62.8,
+      "bottom10": 2.6
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+historico",
+      "modelo": "LogReg",
+      "periodo": "jul API",
+      "esfera": "todas",
+      "n": 54823,
+      "taxa_base": 11.4,
+      "ROC_AUC": 0.706,
+      "PR_AUC": 0.258,
+      "top10": 32.5,
+      "bottom10": 6.1
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+historico",
+      "modelo": "LogReg",
+      "periodo": "extra ago-set*",
+      "esfera": "todas",
+      "n": 13774,
+      "taxa_base": 29.4,
+      "ROC_AUC": 0.698,
+      "PR_AUC": 0.495,
+      "top10": 59.7,
+      "bottom10": 8.9
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+historico",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "todas",
+      "n": 7724,
+      "taxa_base": 22.5,
+      "ROC_AUC": 0.757,
+      "PR_AUC": 0.489,
+      "top10": 59.1,
+      "bottom10": 3.0
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+historico",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "M",
+      "n": 3848,
+      "taxa_base": 18.7,
+      "ROC_AUC": 0.757,
+      "PR_AUC": 0.421,
+      "top10": 46.0,
+      "bottom10": 1.3
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+historico",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "E",
+      "n": 1834,
+      "taxa_base": 23.8,
+      "ROC_AUC": 0.814,
+      "PR_AUC": 0.568,
+      "top10": 67.4,
+      "bottom10": 6.0
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+historico",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "F",
+      "n": 1907,
+      "taxa_base": 28.1,
+      "ROC_AUC": 0.7,
+      "PR_AUC": 0.503,
+      "top10": 65.4,
+      "bottom10": 9.9
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+historico",
+      "modelo": "LightGBM",
+      "periodo": "jul API",
+      "esfera": "todas",
+      "n": 54823,
+      "taxa_base": 11.4,
+      "ROC_AUC": 0.676,
+      "PR_AUC": 0.25,
+      "top10": 30.7,
+      "bottom10": 6.4
+    },
+    {
+      "alvo": "falha",
+      "variaveis": "+historico",
+      "modelo": "LightGBM",
+      "periodo": "extra ago-set*",
+      "esfera": "todas",
+      "n": 13774,
+      "taxa_base": 29.4,
+      "ROC_AUC": 0.715,
+      "PR_AUC": 0.509,
+      "top10": 59.8,
+      "bottom10": 7.4
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "base",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "todas",
+      "n": 6733,
+      "taxa_base": 11.1,
+      "ROC_AUC": 0.718,
+      "PR_AUC": 0.232,
+      "top10": 29.5,
+      "bottom10": 1.2
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "base",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "M",
+      "n": 3439,
+      "taxa_base": 9.0,
+      "ROC_AUC": 0.76,
+      "PR_AUC": 0.204,
+      "top10": 23.8,
+      "bottom10": 1.2
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "base",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "E",
+      "n": 1589,
+      "taxa_base": 12.1,
+      "ROC_AUC": 0.778,
+      "PR_AUC": 0.273,
+      "top10": 32.7,
+      "bottom10": 2.5
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "base",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "F",
+      "n": 1603,
+      "taxa_base": 14.5,
+      "ROC_AUC": 0.659,
+      "PR_AUC": 0.287,
+      "top10": 39.8,
+      "bottom10": 3.1
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "base",
+      "modelo": "LogReg",
+      "periodo": "jul API",
+      "esfera": "todas",
+      "n": 51091,
+      "taxa_base": 4.9,
+      "ROC_AUC": 0.76,
+      "PR_AUC": 0.147,
+      "top10": 17.0,
+      "bottom10": 0.7
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "base",
+      "modelo": "LogReg",
+      "periodo": "extra ago-set*",
+      "esfera": "todas",
+      "n": 11951,
+      "taxa_base": 18.7,
+      "ROC_AUC": 0.692,
+      "PR_AUC": 0.332,
+      "top10": 39.3,
+      "bottom10": 4.5
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "base",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "todas",
+      "n": 6733,
+      "taxa_base": 11.1,
+      "ROC_AUC": 0.716,
+      "PR_AUC": 0.238,
+      "top10": 27.0,
+      "bottom10": 0.7
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "base",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "M",
+      "n": 3439,
+      "taxa_base": 9.0,
+      "ROC_AUC": 0.785,
+      "PR_AUC": 0.264,
+      "top10": 27.0,
+      "bottom10": 0.6
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "base",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "E",
+      "n": 1589,
+      "taxa_base": 12.1,
+      "ROC_AUC": 0.731,
+      "PR_AUC": 0.281,
+      "top10": 32.7,
+      "bottom10": 1.3
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "base",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "F",
+      "n": 1603,
+      "taxa_base": 14.5,
+      "ROC_AUC": 0.613,
+      "PR_AUC": 0.262,
+      "top10": 29.8,
+      "bottom10": 8.7
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "base",
+      "modelo": "LightGBM",
+      "periodo": "jul API",
+      "esfera": "todas",
+      "n": 51091,
+      "taxa_base": 4.9,
+      "ROC_AUC": 0.776,
+      "PR_AUC": 0.158,
+      "top10": 19.1,
+      "bottom10": 1.0
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "base",
+      "modelo": "LightGBM",
+      "periodo": "extra ago-set*",
+      "esfera": "todas",
+      "n": 11951,
+      "taxa_base": 18.7,
+      "ROC_AUC": 0.705,
+      "PR_AUC": 0.354,
+      "top10": 40.9,
+      "bottom10": 2.8
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+compra",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "todas",
+      "n": 6733,
+      "taxa_base": 11.1,
+      "ROC_AUC": 0.734,
+      "PR_AUC": 0.238,
+      "top10": 28.3,
+      "bottom10": 0.7
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+compra",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "M",
+      "n": 3439,
+      "taxa_base": 9.0,
+      "ROC_AUC": 0.779,
+      "PR_AUC": 0.214,
+      "top10": 24.7,
+      "bottom10": 0.3
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+compra",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "E",
+      "n": 1589,
+      "taxa_base": 12.1,
+      "ROC_AUC": 0.776,
+      "PR_AUC": 0.288,
+      "top10": 34.6,
+      "bottom10": 0.6
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+compra",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "F",
+      "n": 1603,
+      "taxa_base": 14.5,
+      "ROC_AUC": 0.648,
+      "PR_AUC": 0.264,
+      "top10": 34.8,
+      "bottom10": 3.7
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+compra",
+      "modelo": "LogReg",
+      "periodo": "jul API",
+      "esfera": "todas",
+      "n": 51091,
+      "taxa_base": 4.9,
+      "ROC_AUC": 0.763,
+      "PR_AUC": 0.148,
+      "top10": 17.2,
+      "bottom10": 0.5
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+compra",
+      "modelo": "LogReg",
+      "periodo": "extra ago-set*",
+      "esfera": "todas",
+      "n": 11951,
+      "taxa_base": 18.7,
+      "ROC_AUC": 0.695,
+      "PR_AUC": 0.35,
+      "top10": 42.9,
+      "bottom10": 3.7
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+compra",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "todas",
+      "n": 6733,
+      "taxa_base": 11.1,
+      "ROC_AUC": 0.754,
+      "PR_AUC": 0.294,
+      "top10": 34.9,
+      "bottom10": 0.4
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+compra",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "M",
+      "n": 3439,
+      "taxa_base": 9.0,
+      "ROC_AUC": 0.793,
+      "PR_AUC": 0.293,
+      "top10": 32.3,
+      "bottom10": 0.6
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+compra",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "E",
+      "n": 1589,
+      "taxa_base": 12.1,
+      "ROC_AUC": 0.787,
+      "PR_AUC": 0.326,
+      "top10": 33.3,
+      "bottom10": 1.2
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+compra",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "F",
+      "n": 1603,
+      "taxa_base": 14.5,
+      "ROC_AUC": 0.682,
+      "PR_AUC": 0.357,
+      "top10": 39.2,
+      "bottom10": 8.6
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+compra",
+      "modelo": "LightGBM",
+      "periodo": "jul API",
+      "esfera": "todas",
+      "n": 51091,
+      "taxa_base": 4.9,
+      "ROC_AUC": 0.786,
+      "PR_AUC": 0.159,
+      "top10": 19.2,
+      "bottom10": 0.1
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+compra",
+      "modelo": "LightGBM",
+      "periodo": "extra ago-set*",
+      "esfera": "todas",
+      "n": 11951,
+      "taxa_base": 18.7,
+      "ROC_AUC": 0.717,
+      "PR_AUC": 0.384,
+      "top10": 45.8,
+      "bottom10": 3.3
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+historico",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "todas",
+      "n": 6733,
+      "taxa_base": 11.1,
+      "ROC_AUC": 0.816,
+      "PR_AUC": 0.373,
+      "top10": 40.5,
+      "bottom10": 0.0
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+historico",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "M",
+      "n": 3439,
+      "taxa_base": 9.0,
+      "ROC_AUC": 0.846,
+      "PR_AUC": 0.379,
+      "top10": 37.2,
+      "bottom10": 0.0
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+historico",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "E",
+      "n": 1589,
+      "taxa_base": 12.1,
+      "ROC_AUC": 0.856,
+      "PR_AUC": 0.451,
+      "top10": 52.2,
+      "bottom10": 0.6
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+historico",
+      "modelo": "LogReg",
+      "periodo": "teste jul",
+      "esfera": "F",
+      "n": 1603,
+      "taxa_base": 14.5,
+      "ROC_AUC": 0.74,
+      "PR_AUC": 0.369,
+      "top10": 44.7,
+      "bottom10": 2.5
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+historico",
+      "modelo": "LogReg",
+      "periodo": "jul API",
+      "esfera": "todas",
+      "n": 51091,
+      "taxa_base": 4.9,
+      "ROC_AUC": 0.812,
+      "PR_AUC": 0.205,
+      "top10": 21.8,
+      "bottom10": 0.4
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+historico",
+      "modelo": "LogReg",
+      "periodo": "extra ago-set*",
+      "esfera": "todas",
+      "n": 11951,
+      "taxa_base": 18.7,
+      "ROC_AUC": 0.772,
+      "PR_AUC": 0.466,
+      "top10": 53.5,
+      "bottom10": 2.1
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+historico",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "todas",
+      "n": 6733,
+      "taxa_base": 11.1,
+      "ROC_AUC": 0.812,
+      "PR_AUC": 0.41,
+      "top10": 46.0,
+      "bottom10": 1.2
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+historico",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "M",
+      "n": 3439,
+      "taxa_base": 9.0,
+      "ROC_AUC": 0.827,
+      "PR_AUC": 0.381,
+      "top10": 36.6,
+      "bottom10": 0.9
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+historico",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "E",
+      "n": 1589,
+      "taxa_base": 12.1,
+      "ROC_AUC": 0.869,
+      "PR_AUC": 0.498,
+      "top10": 49.7,
+      "bottom10": 0.0
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+historico",
+      "modelo": "LightGBM",
+      "periodo": "teste jul",
+      "esfera": "F",
+      "n": 1603,
+      "taxa_base": 14.5,
+      "ROC_AUC": 0.741,
+      "PR_AUC": 0.413,
+      "top10": 55.3,
+      "bottom10": 1.9
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+historico",
+      "modelo": "LightGBM",
+      "periodo": "jul API",
+      "esfera": "todas",
+      "n": 51091,
+      "taxa_base": 4.9,
+      "ROC_AUC": 0.806,
+      "PR_AUC": 0.215,
+      "top10": 21.4,
+      "bottom10": 0.5
+    },
+    {
+      "alvo": "deserto",
+      "variaveis": "+historico",
+      "modelo": "LightGBM",
+      "periodo": "extra ago-set*",
+      "esfera": "todas",
+      "n": 11951,
+      "taxa_base": 18.7,
+      "ROC_AUC": 0.757,
+      "PR_AUC": 0.464,
+      "top10": 54.3,
+      "bottom10": 2.8
+    }
+  ]
+}

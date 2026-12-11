@@ -1,0 +1,251 @@
+{
+  "versao": "2026-12-11",
+  "treino": "mar-mai/2026 (repositório Compras.gov.br)",
+  "validacao": "jun/2026",
+  "teste": "jul/2026",
+  "vars_num": [
+    "log_valor_total",
+    "log_valor_unit",
+    "log_qtd",
+    "n_itens_compra",
+    "dias_ate_abertura",
+    "mes",
+    "tem_dose",
+    "log_valor_compra",
+    "peso_item",
+    "dias_propostas",
+    "pct_margem",
+    "hist_orgao",
+    "n_hist_orgao",
+    "hist_produto",
+    "n_hist_produto",
+    "preco_rel"
+  ],
+  "vars_cat": [
+    "unidade",
+    "beneficio",
+    "criterio",
+    "forma",
+    "srp",
+    "esfera",
+    "regiao",
+    "modo_disputa",
+    "poder",
+    "amparo",
+    "margem"
+  ],
+  "unidades_top": [
+    "COMPRIMIDO",
+    "FRASCO",
+    "AMPOLA",
+    "UNIDADE",
+    "FRASCO-AMPOLA",
+    "CAPSULA",
+    "BISNAGA",
+    "SERINGA",
+    "BOLSA",
+    "EMBALAGEM",
+    "TUBETE",
+    "SACHE",
+    "GRAMA",
+    "CAIXA",
+    "MILILITRO",
+    "DRAGEA",
+    "ENVELOPE",
+    "ROLO",
+    "TESTE",
+    "LITRO"
+  ],
+  "suavizacao": 20,
+  "min_itens_preco": 5,
+  "categorias": {
+    "falha": {
+      "unidade": [
+        "AMPOLA",
+        "BISNAGA",
+        "BOLSA",
+        "CAIXA",
+        "CAPSULA",
+        "COMPRIMIDO",
+        "DRAGEA",
+        "EMBALAGEM",
+        "ENVELOPE",
+        "FRASCO",
+        "FRASCO-AMPOLA",
+        "GRAMA",
+        "LITRO",
+        "MILILITRO",
+        "OUTRA",
+        "ROLO",
+        "SACHE",
+        "SERINGA",
+        "TESTE",
+        "TUBETE",
+        "UNIDADE"
+      ],
+      "beneficio": [
+        "Cota reservada para ME/EPP",
+        "Não se aplica",
+        "Participação exclusiva para ME/EPP"
+      ],
+      "criterio": [
+        "Maior desconto",
+        "Menor preço"
+      ],
+      "forma": [
+        "CAPSULA",
+        "COMPRIMIDO",
+        "INJETAVEL",
+        "LIQUIDO",
+        "OUTRA",
+        "TOPICO"
+      ],
+      "srp": [
+        "False",
+        "True"
+      ],
+      "esfera": [
+        "D",
+        "E",
+        "F",
+        "M",
+        "N"
+      ],
+      "regiao": [
+        "CO",
+        "N",
+        "NE",
+        "S",
+        "SE"
+      ],
+      "modo_disputa": [
+        "Aberto",
+        "Aberto-Fechado",
+        "Fechado-Aberto"
+      ],
+      "poder": [
+        "E",
+        "J",
+        "N"
+      ],
+      "amparo": [
+        "art28_I",
+        "outro"
+      ],
+      "margem": [
+        "False",
+        "True"
+      ]
+    },
+    "deserto": {
+      "unidade": [
+        "AMPOLA",
+        "BISNAGA",
+        "BOLSA",
+        "CAIXA",
+        "CAPSULA",
+        "COMPRIMIDO",
+        "DRAGEA",
+        "EMBALAGEM",
+        "ENVELOPE",
+        "FRASCO",
+        "FRASCO-AMPOLA",
+        "GRAMA",
+        "LITRO",
+        "MILILITRO",
+        "OUTRA",
+        "ROLO",
+        "SACHE",
+        "SERINGA",
+        "TESTE",
+        "TUBETE",
+        "UNIDADE"
+      ],
+      "beneficio": [
+        "Cota reservada para ME/EPP",
+        "Não se aplica",
+        "Participação exclusiva para ME/EPP"
+      ],
+      "criterio": [
+        "Maior desconto",
+        "Menor preço"
+      ],
+      "forma": [
+        "CAPSULA",
+        "COMPRIMIDO",
+        "INJETAVEL",
+        "LIQUIDO",
+        "OUTRA",
+        "TOPICO"
+      ],
+      "srp": [
+        "False",
+        "True"
+      ],
+      "esfera": [
+        "D",
+        "E",
+        "F",
+        "M",
+        "N"
+      ],
+      "regiao": [
+        "CO",
+        "N",
+        "NE",
+        "S",
+        "SE"
+      ],
+      "modo_disputa": [
+        "Aberto",
+        "Aberto-Fechado",
+        "Fechado-Aberto"
+      ],
+      "poder": [
+        "E",
+        "J",
+        "N"
+      ],
+      "amparo": [
+        "art28_I",
+        "outro"
+      ],
+      "margem": [
+        "False",
+        "True"
+      ]
+    }
+  },
+  "taxa_geral": {
+    "falha": 0.20184381096217985,
+    "deserto": 0.08745233470033816
+  },
+  "faixas": {
+    "falha": {
+      "p50_validacao": 0.15446594210000403,
+      "p90_validacao": 0.4106476861670677
+    },
+    "deserto": {
+      "p50_validacao": 0.0344802719609632,
+      "p90_validacao": 0.21918345714844786
+    }
+  },
+  "teste_julho": {
+    "falha": {
+      "n": 7724,
+      "taxa_base": 0.22488348006214395,
+      "roc_auc": 0.7573421169009538,
+      "pr_auc": 0.48880544092763945,
+      "pos_top10": 0.5912031047865459,
+      "pos_bottom10": 0.029754204398447608
+    },
+    "deserto": {
+      "n": 6733,
+      "taxa_base": 0.11079756423585325,
+      "roc_auc": 0.8116970146667197,
+      "pr_auc": 0.41033601934188246,
+      "pos_top10": 0.4599406528189911,
+      "pos_bottom10": 0.011869436201780416
+    }
+  }
+}

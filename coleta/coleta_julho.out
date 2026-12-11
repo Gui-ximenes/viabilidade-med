@@ -1,0 +1,64 @@
+2026-12-11 14:16:23 INICIO 20260701-20260731 (31 dias) paginas_por_dia=0 itens=med pausa=2.5
+2026-12-11 14:16:23 lista 20260701: 29 paginas | 1441 compras acumuladas | 0 chamadas
+2026-12-11 14:16:23 lista 20260702: 25 paginas | 2691 compras acumuladas | 0 chamadas
+2026-12-11 14:16:23 lista 20260703: 29 paginas | 4133 compras acumuladas | 0 chamadas
+2026-12-11 14:16:23 lista 20260704: 1 paginas | 4143 compras acumuladas | 0 chamadas
+2026-12-11 14:16:23 lista 20260705: 1 paginas | 4154 compras acumuladas | 0 chamadas
+2026-12-11 14:16:23 lista 20260706: 28 paginas | 5549 compras acumuladas | 0 chamadas
+2026-12-11 14:16:23 lista 20260707: 32 paginas | 7144 compras acumuladas | 0 chamadas
+2026-12-11 14:16:23 lista 20260708: 37 paginas | 8948 compras acumuladas | 0 chamadas
+2026-12-11 14:16:23 lista 20260709: 28 paginas | 10319 compras acumuladas | 0 chamadas
+2026-12-11 14:16:23 lista 20260710: 25 paginas | 11521 compras acumuladas | 0 chamadas
+2026-12-11 14:16:23 lista 20260711: 1 paginas | 11542 compras acumuladas | 0 chamadas
+2026-12-11 14:16:23 lista 20260712: 1 paginas | 11557 compras acumuladas | 0 chamadas
+2026-12-11 14:16:23 lista 20260713: 31 paginas | 13059 compras acumuladas | 0 chamadas
+2026-12-11 14:16:23 lista 20260714: 34 paginas | 14739 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260715: 32 paginas | 16317 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260716: 32 paginas | 17871 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260717: 32 paginas | 19465 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260718: 1 paginas | 19512 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260719: 1 paginas | 19517 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260720: 31 paginas | 21053 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260721: 35 paginas | 22776 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260722: 34 paginas | 24430 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260723: 33 paginas | 26068 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260724: 32 paginas | 27667 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260725: 1 paginas | 27693 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260726: 1 paginas | 27706 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260727: 30 paginas | 29180 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260728: 34 paginas | 30857 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260729: 34 paginas | 32520 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260730: 33 paginas | 34125 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 lista 20260731: 33 paginas | 35735 compras acumuladas | 0 chamadas
+2026-12-11 14:16:24 LISTAS OK: 35735 compras, 0 chamadas ate agora
+2026-12-11 14:16:26 medicamentos: 1957 compras | 646 ja estao no repositorio
+2026-12-11 14:16:26 ITENS: 1311 compras para baixar itens (ordem aleatoria)
+2026-12-11 14:16:54 erro de rede (ConnectionError), tentando de novo em 15s
+2026-12-11 14:18:34 itens 50/1311 | ~66 min restantes | 43 chamadas
+2026-12-11 14:20:09 itens 100/1311 | ~57 min restantes | 81 chamadas
+2026-12-11 14:21:54 itens 150/1311 | ~53 min restantes | 123 chamadas
+2026-12-11 14:23:32 itens 200/1311 | ~50 min restantes | 162 chamadas
+2026-12-11 14:25:14 itens 250/1311 | ~47 min restantes | 203 chamadas
+2026-12-11 14:27:02 itens 300/1311 | ~45 min restantes | 246 chamadas
+2026-12-11 14:28:42 itens 350/1311 | ~43 min restantes | 286 chamadas
+2026-12-11 14:30:27 itens 400/1311 | ~40 min restantes | 328 chamadas
+2026-12-11 14:32:15 itens 450/1311 | ~38 min restantes | 371 chamadas
+2026-12-11 14:34:00 itens 500/1311 | ~36 min restantes | 413 chamadas
+2026-12-11 14:35:43 itens 550/1311 | ~33 min restantes | 454 chamadas
+2026-12-11 14:37:38 itens 600/1311 | ~31 min restantes | 500 chamadas
+2026-12-11 14:39:13 itens 650/1311 | ~29 min restantes | 538 chamadas
+2026-12-11 14:40:51 itens 700/1311 | ~27 min restantes | 577 chamadas
+2026-12-11 14:42:28 itens 750/1311 | ~25 min restantes | 616 chamadas
+2026-12-11 14:44:31 itens 800/1311 | ~22 min restantes | 665 chamadas
+2026-12-11 14:46:21 itens 850/1311 | ~20 min restantes | 709 chamadas
+2026-12-11 14:48:06 itens 900/1311 | ~18 min restantes | 751 chamadas
+2026-12-11 14:49:39 itens 950/1311 | ~16 min restantes | 788 chamadas
+2026-12-11 14:51:27 itens 1000/1311 | ~14 min restantes | 831 chamadas
+2026-12-11 14:53:02 itens 1050/1311 | ~11 min restantes | 869 chamadas
+2026-12-11 14:54:50 itens 1100/1311 | ~9 min restantes | 912 chamadas
+2026-12-11 14:56:30 itens 1150/1311 | ~7 min restantes | 952 chamadas
+2026-12-11 14:58:05 itens 1200/1311 | ~5 min restantes | 990 chamadas
+2026-12-11 15:00:03 itens 1250/1311 | ~3 min restantes | 1037 chamadas
+2026-12-11 15:01:38 itens 1300/1311 | ~0 min restantes | 1075 chamadas
+2026-12-11 15:01:55 itens 1311/1311 | ~0 min restantes | 1082 chamadas
+2026-12-11 15:01:55 FIM: 35735 compras, 1311 com itens, 1082 chamadas nesta execucao

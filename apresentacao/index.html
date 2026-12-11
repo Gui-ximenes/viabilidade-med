@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viabilidade de Licitações de Medicamentos</title>
+<style>
+  :root {
+    --navy: #232b6b; --ink: #191919; --ink-2: #555b6e;
+    --lav: #eeedfb; --lav-2: #d9d6f5; --line: #e3e5ec; --bg: #f6f7fb; --card: #ffffff;
+    --hl: #257de0; --neutral: #aab0bd; --alert: #c2410c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0f1330; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--ink); }
+  #viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  #stage { width: 1280px; height: 720px; position: relative; transform-origin: center center; }
+  .slide { position: absolute; inset: 0; background: var(--bg); padding: 56px 72px 60px; display: none; flex-direction: column; overflow: hidden; }
+  .slide.active { display: flex; }
+  .slide::before { content: ""; position: absolute; right: -120px; top: -140px; width: 360px; height: 360px; border-radius: 50%; background: var(--lav-2); opacity: .55; }
+  .brand { position: absolute; left: 72px; bottom: 22px; font-size: 13px; color: var(--ink-2); }
+  .brand b { color: var(--navy); letter-spacing: .08em; }
+  .pageno { position: absolute; right: 72px; bottom: 22px; font-size: 13px; color: var(--ink-2); }
+  .kicker { font-size: 15px; font-weight: 600; color: var(--hl); text-transform: uppercase; letter-spacing: .1em; margin: 0 0 8px; position: relative; }
+  h1 { font-size: 60px; line-height: 1.05; margin: 0 0 18px; color: #fff; position: relative; }
+  h2 { font-size: 38px; line-height: 1.12; margin: 0 0 28px; color: var(--navy); position: relative; max-width: 1050px; }
+  h3 { font-size: 21px; margin: 0 0 6px; color: var(--navy); }
+  p { font-size: 20px; line-height: 1.4; margin: 0; }
+  .small { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+  .grid { display: grid; gap: 20px; position: relative; }
+  .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: 1fr 1fr 1fr; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; position: relative; }
+  .card p { font-size: 18px; }
+  .tile .num { font-size: 60px; font-weight: 700; color: var(--navy); line-height: 1; }
+  .tile .lbl { font-size: 19px; margin-top: 12px; }
+  .tile .src { font-size: 12.5px; margin-top: 12px; color: var(--ink-2); }
+  .quote { background: var(--navy); color: #fff; border-radius: 14px; padding: 20px 26px; font-size: 24px; line-height: 1.35; position: relative; }
+  .quote b { color: #c9c4ff; }
+  .step-n { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 12px; }
+  table.t { border-collapse: collapse; width: 100%; font-size: 18px; background: var(--card); border-radius: 12px; overflow: hidden; position: relative; }
+  table.t th, table.t td { text-align: left; padding: 13px 18px; border-bottom: 1px solid var(--line); }
+  table.t th { background: var(--lav); color: var(--navy); font-weight: 600; }
+  table.t tr.us td { background: #eef5ff; font-weight: 700; }
+  .todo { background: #fff3cd; color: #7a4b00; border-radius: 4px; padding: 0 4px; }
+  .cover { background: linear-gradient(135deg, #232b6b 0%, #3a3f9a 60%, #6a5fd0 100%); color: #fff; justify-content: center; }
+  .cover::before { background: #fff; opacity: .08; width: 520px; height: 520px; right: -160px; top: -160px; }
+  .cover p { color: #e6e4ff; font-size: 28px; }
+  .cover .kicker { color: #c9c4ff; }
+  .cover .meta { margin-top: 36px; font-size: 18px; color: #c9c4ff; }
+  .cover .brand { color: #c9c4ff; } .cover .brand b { color: #fff; }
+  /* jornada simples */
+  .journey { display: flex; align-items: center; gap: 14px; position: relative; }
+  .journey .st { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; text-align: center; font-size: 20px; }
+  .journey .st .ic { font-size: 34px; display: block; margin-bottom: 8px; }
+  .journey .st.bad { border-color: #f6c7b1; background: #fff6f1; }
+  .journey .ar { font-size: 28px; color: var(--ink-2); }
+  /* chat */
+  .chat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; box-shadow: 0 10px 28px rgba(35,43,107,.12); display: flex; flex-direction: column; gap: 12px; position: relative; }
+  .chat .hdr { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .chat .dot { width: 9px; height: 9px; border-radius: 50%; background: #22a06b; }
+  .msg { max-width: 82%; padding: 11px 14px; border-radius: 14px; font-size: 16.5px; line-height: 1.4; }
+  .msg.user { align-self: flex-end; background: var(--navy); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.bot { align-self: flex-start; background: var(--lav); color: var(--ink); border-bottom-left-radius: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { background: #fff; border: 1px solid var(--lav-2); border-radius: 999px; padding: 2px 10px; font-size: 13.5px; color: var(--navy); }
+  .badge { display: inline-block; background: var(--alert); color: #fff; font-weight: 700; border-radius: 6px; padding: 2px 9px; font-size: 14px; margin-right: 6px; }
+  /* fluxo técnico */
+  .flow { display: flex; align-items: stretch; gap: 12px; position: relative; }
+  .flow .fs { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .flow .fs .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 6px; padding: 2px 8px; margin-bottom: 10px; }
+  .tag.gen { background: #efe9ff; color: #5b3fd0; } .tag.pred { background: #e6f1ff; color: #1f63b5; } .tag.dado { background: #eaf6ef; color: #1d7a46; }
+  .flow .fs p { font-size: 17px; }
+  .flow .ar { align-self: center; font-size: 26px; color: var(--ink-2); }
+  /* gráficos */
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart text { font-family: inherit; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+  .legend { display: flex; gap: 18px; font-size: 14px; color: var(--ink-2); margin: 0 0 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  details.data { margin-top: 6px; font-size: 13px; color: var(--ink-2); }
+  details.data td, details.data th { padding: 2px 10px 2px 0; text-align: left; font-size: 13px; }
+  #tip { position: fixed; pointer-events: none; background: #191919; color: #fff; font-size: 13px; padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .08s; z-index: 10; line-height: 1.35; }
+  #nav { position: fixed; right: 14px; top: 10px; display: flex; gap: 6px; z-index: 5; opacity: .35; transition: opacity .2s; }
+  #nav:hover { opacity: 1; }
+  #nav button { background: #fff; border: 0; border-radius: 6px; padding: 6px 10px; font-size: 14px; cursor: pointer; }
+  #progress { position: fixed; left: 0; top: 0; height: 3px; background: #8f86ff; z-index: 5; transition: width .2s; }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { background: #fff; }
+    #viewport { position: static; display: block; }
+    #stage { transform: none !important; height: auto; }
+    .slide { display: flex !important; position: relative; height: 720px; page-break-after: always; }
+    #nav, #progress, #tip { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="viewport"><div id="stage">
+
+<!-- 1. CAPA -->
+<section class="slide cover">
+  <p class="kicker">Hackathon Futures · De dados públicos a um novo produto</p>
+  <h1>Viabilidade de Licitações<br>de Medicamentos</h1>
+  <p>Converse com o assistente. Saiba o risco <b>antes</b> do edital.</p>
+  <div class="meta">Time nº <span data-k="time"></span> · 11/12/2026</div>
+  <div class="brand"><b>FUTURES</b> · Programa de Trainee da Softplan</div>
+</section>
+
+<!-- 2. DOR -->
+<section class="slide">
+  <p class="kicker">A dor</p>
+  <h2>1 em cada 5 remédios licitados não é comprado</h2>
+  <div class="grid g3">
+    <div class="card tile"><div class="num">21–25%</div><div class="lbl">dos itens dão <b>deserto ou fracassado</b>, todo mês</div><div class="src">Compras.gov.br/PNCP · mar–jul/2026 · 115 mil itens</div></div>
+    <div class="card tile"><div class="num">39%</div><div class="lbl">dos pregões de remédio têm item que falha</div><div class="src">API PNCP · ago–set/2026</div></div>
+    <div class="card tile"><div class="num" style="font-size:46px;line-height:60px">R$ 7,6–12,8 mil</div><div class="lbl">para refazer cada pregão</div><div class="src">CGU · out/2026</div></div>
+  </div>
+  <div class="quote" style="margin-top:26px">Enquanto isso, <b>o posto fica sem o remédio.</b></div>
+  <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
+</section>
+
+<!-- 3. TAREFA DIFÍCIL -->
+<section class="slide">
+  <p class="kicker">Quem sofre</p>
+  <h2>O comprador da saúde só descobre a falha depois</h2>
+  <div class="journey">
+    <div class="st"><span class="ic">📝</span>Monta o edital<br><span class="small">~80 remédios por pregão</span></div>
+    <div class="ar">→</div>
+    <div class="st"><span class="ic">📢</span>Publica<br><span class="small">sem saber se é viável</span></div>
+    <div class="ar">→</div>
+    <div class="st bad"><span class="ic">❌</span>Itens falham<br><span class="small">deserto ou fracassado</span></div>
+    <div class="ar">→</div>
+    <div class="st bad"><span class="ic">🔁</span>Refaz tudo<br><span class="small">semanas sem o remédio</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:28px">
+    <div class="card"><h3>Para quem</h3><p>Compradores e farmacêuticos de prefeituras, consórcios e estados</p></div>
+    <div class="card"><h3>Por que é difícil</h3><p>O histórico existe no PNCP, mas está <b>espalhado e sem padrão</b></p></div>
+  </div>
+  <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
+</section>
+
+<!-- 4. EVIDÊNCIA 1 -->
+<section class="slide">
+  <p class="kicker">Evidência</p>
+  <h2>Saúde falha o dobro da média</h2>
+  <div class="grid" style="grid-template-columns: 1.6fr 1fr; align-items:start">
+    <div class="card chart" id="ch-setores"></div>
+    <div class="card tile"><div class="num">2x</div><div class="lbl">Saúde: <b>19,9%</b> dos itens falham<br>Demais setores: <b>8,8%</b></div><div class="src">API PNCP · 3.417 pregões · 51 mil itens · ago–set/2026</div></div>
+  </div>
+  <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
+</section>
+
+<!-- 5. EVIDÊNCIA 2 -->
+<section class="slide">
+  <p class="kicker">Existe padrão</p>
+  <h2>Itens pequenos e exclusivos ME/EPP falham mais</h2>
+  <div class="grid g2" style="align-items:start">
+    <div class="card chart" id="ch-valor"><h3>Por valor do item</h3></div>
+    <div class="card chart" id="ch-meepp"><h3>Aberto × exclusivo ME/EPP</h3></div>
+  </div>
+  <p class="small" style="position:relative;margin-top:12px">Medicamentos, API PNCP ago–set/2026, sem as 10 compras com mais falhas.</p>
+  <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
+</section>
+
+<!-- 6. SOLUÇÃO: CHATBOT -->
+<section class="slide">
+  <p class="kicker">A solução</p>
+  <h2>Um assistente que avalia o risco da sua compra</h2>
+  <div class="grid" style="grid-template-columns: 1.35fr 1fr; align-items:start">
+    <div class="chat">
+      <div class="hdr"><span class="dot"></span>Assistente de Viabilidade · ilustração</div>
+      <div class="msg user">Vou licitar 200 frascos de amoxicilina 250 mg suspensão, R$ 3,20 cada, exclusivo ME/EPP, em SP.</div>
+      <div class="msg bot">Entendi:
+        <div class="chips"><span class="chip">amoxicilina</span><span class="chip">250 mg</span><span class="chip">suspensão</span><span class="chip">200 un</span><span class="chip">R$ 640</span><span class="chip">ME/EPP</span><span class="chip">SP</span><span class="chip">histórico do órgão ✓</span></div>
+      </div>
+      <div class="msg bot"><span class="badge">RISCO ALTO</span> ~37% de chance de falhar.<br>Produto que costuma falhar + valor baixo.<br><b>Sugestão:</b> juntar em lote ou rever o preço.</div>
+    </div>
+    <div class="grid" style="gap:16px">
+      <div class="card"><h3>💬 Conversa</h3><p>Descreve a compra como falaria</p></div>
+      <div class="card"><h3>🧾 Preenche</h3><p>O assistente extrai os dados e completa pelo CNPJ</p></div>
+      <div class="card"><h3>📊 Avalia</h3><p>Risco de falha, de deserto e motivos</p></div>
+    </div>
+  </div>
+  <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
+</section>
+
+<!-- 7. COMO FUNCIONA -->
+<section class="slide">
+  <p class="kicker">MVP · como funciona</p>
+  <h2>Duas IAs: uma conversa, outra prevê</h2>
+  <div class="flow">
+    <div class="fs"><span class="tag gen">IA generativa</span><h3>Entende a conversa</h3><p>Extrai remédio, dose, quantidade, preço, ME/EPP, UF</p></div>
+    <div class="ar">→</div>
+    <div class="fs"><span class="tag pred">IA preditiva</span><h3>Calcula o risco</h3><p>Modelo treinado com 115 mil itens reais + motivos (SHAP)</p></div>
+    <div class="ar">→</div>
+    <div class="fs"><span class="tag dado">Dados públicos</span><h3>Completa o contexto</h3><p>Histórico de falhas do órgão e do produto</p></div>
+  </div>
+  <div class="quote" style="margin-top:30px">→ <b>Demonstração ao vivo</b></div>
+  <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
+</section>
+
+<!-- 8. RESULTADO DO MODELO -->
+<section class="slide">
+  <p class="kicker">A IA preditiva · teste em julho/2026</p>
+  <h2>Os 10% de maior risco falham 2,6x mais que a média</h2>
+  <div class="grid" style="grid-template-columns: 1.5fr 1fr; align-items:start">
+    <div class="card chart" id="ch-risco"><h3>% de itens que falharam de fato</h3></div>
+    <div class="grid" style="gap:16px">
+      <div class="card tile"><div class="num"><span data-k="auc_falha"></span></div><div class="lbl">ROC-AUC para falha<br>deserto: <b><span data-k="auc_deserto"></span></b></div></div>
+      <div class="card"><p>Em outros portais, sem treinar com eles: <b>0,766</b></p></div>
+    </div>
+  </div>
+  <p class="small" style="position:relative;margin-top:16px">LightGBM · treino mar–mai, teste jul · 7.724 itens · compras nunca divididas · ROC-AUC: 0,5 = chute, 1 = perfeito.</p>
+  <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
+</section>
+
+<!-- 8b. O QUE A IA APRENDEU -->
+<section class="slide">
+  <p class="kicker">O que a IA aprendeu</p>
+  <h2>O histórico é o que mais pesa</h2>
+  <div class="grid g2" style="align-items:start">
+    <table class="t">
+      <tr><th>O modelo usa</th><th>ROC-AUC</th></tr>
+      <tr><td>Só o item</td><td>0,689</td></tr>
+      <tr><td>+ dados da compra</td><td>0,700</td></tr>
+      <tr class="us"><td>+ histórico</td><td>0,757</td></tr>
+    </table>
+    <div class="card"><h3>Maiores sinais de risco</h3>
+      <p>1. Órgão que já teve falhas<br>2. Produto que costuma falhar<br>3. Tamanho da compra<br>4. Preço estimado × preço típico</p>
+    </div>
+  </div>
+  <p class="small" style="position:relative;margin-top:16px">Histórico calculado só com meses anteriores ao teste.</p>
+  <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
+</section>
+
+<!-- 9. MERCADO -->
+<section class="slide">
+  <p class="kicker">Mercado</p>
+  <h2>Já pagam por preço. Ninguém prevê falha.</h2>
+  <table class="t">
+    <tr><th>Ferramenta</th><th>Preço</th><th>Prevê falha?</th></tr>
+    <tr><td>Banco de Preços</td><td>R$ 12,3–12,75 mil/ano</td><td>Não</td></tr>
+    <tr><td>Banco de Preços em Saúde</td><td>gratuito</td><td>Não</td></tr>
+    <tr><td>Pesquisa de Preços (Compras.gov.br)</td><td>gratuito</td><td>Não</td></tr>
+    <tr class="us"><td>Nós</td><td>R$ 6–12 mil/ano (hipótese)</td><td>Sim</td></tr>
+  </table>
+  <p class="small" style="position:relative;margin-top:12px">Preços em contratos públicos de 2026. Entre as ferramentas que encontramos.</p>
+  <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
+</section>
+
+<!-- 10. NEGÓCIO -->
+<section class="slide">
+  <p class="kicker">Hipótese comercial</p>
+  <h2>Evitar 1 pregão refeito paga quase um ano</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Quem usa</h3><p>Compradores da saúde</p></div>
+    <div class="card"><h3>Quem paga</h3><p>Prefeitura ou consórcio, por assinatura</p></div>
+    <div class="card"><h3>Pelo quê</h3><p>Menos pregões refeitos, menos falta de remédio</p></div>
+  </div>
+  <div class="quote" style="margin-top:26px">Mesmo cliente do <b>1Doc</b>, numa área onde a Softplan ainda não atua.</div>
+  <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
+</section>
+
+<!-- 11. TESTE -->
+<section class="slide">
+  <p class="kicker">Como testar</p>
+  <h2>3 compradores, 1 item que falhou de verdade</h2>
+  <div class="grid g3">
+    <div class="card"><div class="step-n">1</div><h3>Entrevista</h3><p>Quantos itens falharam? Quanto tempo para repor?</p></div>
+    <div class="card"><div class="step-n">2</div><h3>Caso real</h3><p>O risco previsto acerta o que falhou?</p></div>
+    <div class="card"><div class="step-n">3</div><h3>Preço</h3><p>Pagariam R$ X/ano para saber antes?</p></div>
+  </div>
+  <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
+</section>
+
+<!-- 12. DADOS -->
+<section class="slide">
+  <p class="kicker">De onde veio o dado</p>
+  <h2>Fonte, recorte e limitação</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Fonte</h3><p>Dados abertos Compras.gov.br/PNCP + API do PNCP (outros portais)</p></div>
+    <div class="card"><h3>Recorte</h3><p>Pregões de medicamentos, mar–jul/2026 · baixados em 11/12/2026</p></div>
+    <div class="card"><h3>Limitação</h3><p>Só orçamento <b>não sigiloso</b>: 60% das compras ficam fora</p></div>
+  </div>
+  <p class="small" style="position:relative;margin-top:18px">Sem dados pessoais. Órgão sem histórico recebe nota menos precisa. O PNCP não informa o motivo da falha.</p>
+  <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
+</section>
+
+<!-- 13. FECHAMENTO -->
+<section class="slide">
+  <p class="kicker">Transparência e próximos passos</p>
+  <h2>O que a IA fez e para onde vamos</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Kiro</h3><p>Escreveu o código</p></div>
+    <div class="card"><h3>IA de consulta</h3><p>Exploração e pesquisa</p></div>
+    <div class="card"><h3>Time</h3><p>Problema, recorte, validação e negócio</p></div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3>Próximos passos</h3><p>Plano B com atas para adesão · orçamento sigiloso · todos os portais · piloto com 1 consórcio · integração ao 1Doc</p></div>
+  <div class="quote" style="margin-top:20px">Saber <b>antes</b> do edital o que vai falhar.</div>
+  <div class="brand"><b>FUTURES</b> · Viabilidade de Licitações</div><div class="pageno"></div>
+</section>
+
+</div></div>
+<div id="tip"></div>
+<div id="nav"><button id="prev" title="Anterior (←)">←</button><button id="next" title="Próximo (→)">→</button><button id="fs" title="Tela cheia (F)">⛶</button></div>
+
+<script>
+/* ===== NÚMEROS PARA ATUALIZAR (resultados do LightGBM em metricas.json) ===== */
+const NUMEROS = {
+  time:        '10',
+  auc_falha:   '0,757',
+  auc_deserto: '0,812'
+};
+const RISCO = [ // LightGBM com histórico, teste jul/2026
+  { label: '10% maior risco', v: 59.1, hl: true },
+  { label: 'Média',           v: 22.5 },
+  { label: '10% menor risco', v: 3.0 }
+];
+
+/* ===== dados dos gráficos ===== */
+const SETORES = [
+  { label: 'Material médico/odonto/lab.', v: 21.2, n: 6967, saude: true },
+  { label: 'Serviços de saúde',           v: 19.7, n: 574,  saude: true },
+  { label: 'Medicamentos',                v: 18.3, n: 6009, saude: true },
+  { label: 'Material de construção',      v: 11.0, n: 6688 },
+  { label: 'Combustíveis',                v: 10.9, n: 594 },
+  { label: 'Limpeza e higiene',           v: 10.5, n: 2747 },
+  { label: 'Obras e engenharia',          v: 7.5,  n: 2177 },
+  { label: 'Alimentação/merenda',         v: 6.9,  n: 4621 },
+  { label: 'TI e informática',            v: 6.3,  n: 839 },
+  { label: 'Veículos, peças e pneus',     v: 2.6,  n: 5498 },
+  { label: 'Eventos, cultura e esporte',  v: 1.6,  n: 820 }
+];
+const MEDIA_GERAL = 11.7;
+const VALOR = [
+  { label: 'até R$ 1 mil',       v: 26.0, n: 684 },
+  { label: 'R$ 1 a 10 mil',      v: 4.7,  n: 1633 },
+  { label: 'R$ 10 a 100 mil',    v: 4.6,  n: 1511 },
+  { label: 'mais de R$ 100 mil', v: 1.7,  n: 935 }
+];
+const MEEPP = [
+  { label: 'até R$ 1 mil',    aberto: 23.5, excl: 36.6, na: 550,  ne: 134 },
+  { label: 'R$ 1 a 10 mil',   aberto: 3.2,  excl: 13.0, na: 1387, ne: 246 },
+  { label: 'R$ 10 a 100 mil', aberto: 3.2,  excl: 19.2, na: 1381, ne: 130 }
+];
+
+document.querySelectorAll('[data-k]').forEach(e => {
+  const v = NUMEROS[e.dataset.k] ?? '';
+  e.textContent = v;
+  if (String(v).includes('[') || v === '__') e.classList.add('todo');
+});
+
+const tip = document.getElementById('tip');
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; }
+function hideTip() { tip.style.opacity = 0; }
+const fmt = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+const fmtN = n => n.toLocaleString('pt-BR');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+function barPath(x, y, w, h, r) { r = Math.min(r, w, h / 2); if (w <= 0) return ''; return `M${x},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h - r} Q${x + w},${y + h} ${x + w - r},${y + h} H${x} Z`; }
+function dataTable(container, head, rows) {
+  const d = document.createElement('details'); d.className = 'data';
+  d.innerHTML = '<summary>Ver dados</summary><table><tr>' + head.map(h => `<th>${h}</th>`).join('') + '</tr>' + rows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</table>';
+  container.appendChild(d);
+}
+function hover(hit, p, t) {
+  hit.addEventListener('mousemove', e => { showTip(e, t); p.setAttribute('opacity', .8); });
+  hit.addEventListener('mouseleave', () => { hideTip(); p.setAttribute('opacity', 1); });
+}
+
+(function () { // setores
+  const box = document.getElementById('ch-setores');
+  const lg = document.createElement('div'); lg.className = 'legend';
+  lg.innerHTML = '<span><i style="background:var(--hl)"></i>Saúde</span><span><i style="background:var(--neutral)"></i>Demais</span><span><i style="border-left:2px dashed #555b6e;width:2px;border-radius:0"></i>Média 11,7%</span>';
+  box.appendChild(lg);
+  const W = 720, labelW = 210, valW = 56, barH = 24, gap = 9, top = 4;
+  const H = top + SETORES.length * (barH + gap) + 4;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Itens desertos ou fracassados por setor' }, box);
+  const max = 25, plotW = W - labelW - valW, sx = v => labelW + (v / max) * plotW;
+  const mx = sx(MEDIA_GERAL);
+  el('line', { x1: mx, x2: mx, y1: 0, y2: H, stroke: '#555b6e', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, svg);
+  SETORES.forEach((d, i) => {
+    const y = top + i * (barH + gap);
+    el('text', { x: labelW - 10, y: y + barH / 2 + 5, 'text-anchor': 'end', 'font-size': 15, fill: d.saude ? '#191919' : '#555b6e', 'font-weight': d.saude ? 600 : 400 }, svg, d.label);
+    const p = el('path', { d: barPath(labelW, y, sx(d.v) - labelW, barH, 4), fill: d.saude ? 'var(--hl)' : 'var(--neutral)' }, svg);
+    el('text', { x: sx(d.v) + 6, y: y + barH / 2 + 5, 'font-size': 15, fill: '#191919', 'font-weight': d.saude ? 700 : 400 }, svg, fmt(d.v));
+    const hit = el('rect', { x: labelW, y: y - gap / 2, width: plotW + valW, height: barH + gap, fill: 'transparent' }, svg);
+    hover(hit, p, `<b>${d.label}</b><br>${fmt(d.v)} dos itens falharam<br>${fmtN(d.n)} itens concluídos`);
+  });
+  dataTable(box, ['Setor', '% falha', 'Itens'], SETORES.map(d => [d.label, fmt(d.v), fmtN(d.n)]));
+})();
+
+(function () { // valor
+  const box = document.getElementById('ch-valor');
+  const W = 520, labelW = 150, valW = 60, barH = 34, gap = 16, top = 8;
+  const H = top + VALOR.length * (barH + gap);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Falha por valor do item' }, box);
+  const max = 30, plotW = W - labelW - valW, sx = v => labelW + (v / max) * plotW;
+  VALOR.forEach((d, i) => {
+    const y = top + i * (barH + gap);
+    el('text', { x: labelW - 10, y: y + barH / 2 + 5, 'text-anchor': 'end', 'font-size': 16, fill: '#191919' }, svg, d.label);
+    const p = el('path', { d: barPath(labelW, y, sx(d.v) - labelW, barH, 4), fill: 'var(--hl)' }, svg);
+    el('text', { x: sx(d.v) + 6, y: y + barH / 2 + 6, 'font-size': 17, fill: '#191919', 'font-weight': 700 }, svg, fmt(d.v));
+    const hit = el('rect', { x: labelW, y: y - gap / 2, width: plotW + valW, height: barH + gap, fill: 'transparent' }, svg);
+    hover(hit, p, `<b>Item ${d.label}</b><br>${fmt(d.v)} falharam<br>${fmtN(d.n)} itens`);
+  });
+  dataTable(box, ['Valor do item', '% falha', 'Itens'], VALOR.map(d => [d.label, fmt(d.v), fmtN(d.n)]));
+})();
+
+(function () { // ME/EPP
+  const box = document.getElementById('ch-meepp');
+  const lg = document.createElement('div'); lg.className = 'legend';
+  lg.innerHTML = '<span><i style="background:var(--neutral)"></i>Aberto</span><span><i style="background:var(--hl)"></i>Exclusivo ME/EPP</span>';
+  box.appendChild(lg);
+  const W = 520, labelW = 150, valW = 60, barH = 20, inner = 2, gap = 18, top = 4;
+  const H = top + MEEPP.length * (2 * barH + inner + gap);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Falha aberto versus exclusivo ME/EPP' }, box);
+  const max = 40, plotW = W - labelW - valW, sx = v => labelW + (v / max) * plotW;
+  MEEPP.forEach((d, i) => {
+    const y0 = top + i * (2 * barH + inner + gap);
+    el('text', { x: labelW - 10, y: y0 + barH + 5, 'text-anchor': 'end', 'font-size': 16, fill: '#191919' }, svg, d.label);
+    [['aberto', 'var(--neutral)', 'Aberto', d.na], ['excl', 'var(--hl)', 'Exclusivo ME/EPP', d.ne]].forEach(([k, c, nome, n], j) => {
+      const y = y0 + j * (barH + inner);
+      const p = el('path', { d: barPath(labelW, y, sx(d[k]) - labelW, barH, 4), fill: c }, svg);
+      el('text', { x: sx(d[k]) + 6, y: y + barH / 2 + 5, 'font-size': 15, fill: '#191919', 'font-weight': k === 'excl' ? 700 : 400 }, svg, fmt(d[k]));
+      const hit = el('rect', { x: labelW, y: y, width: plotW + valW, height: barH + inner, fill: 'transparent' }, svg);
+      hover(hit, p, `<b>${d.label} · ${nome}</b><br>${fmt(d[k])} falharam<br>${fmtN(n)} itens`);
+    });
+  });
+  dataTable(box, ['Valor', 'Aberto', 'Exclusivo ME/EPP'], MEEPP.map(d => [d.label, fmt(d.aberto), fmt(d.excl)]));
+})();
+
+(function () { // risco do modelo
+  const box = document.getElementById('ch-risco');
+  const W = 620, labelW = 160, valW = 70, barH = 44, gap = 20, top = 8;
+  const H = top + RISCO.length * (barH + gap);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Falha real por faixa de risco prevista' }, box);
+  const max = 65, plotW = W - labelW - valW, sx = v => labelW + (v / max) * plotW;
+  RISCO.forEach((d, i) => {
+    const y = top + i * (barH + gap);
+    el('text', { x: labelW - 10, y: y + barH / 2 + 6, 'text-anchor': 'end', 'font-size': 17, fill: '#191919', 'font-weight': d.hl ? 600 : 400 }, svg, d.label);
+    const p = el('path', { d: barPath(labelW, y, sx(d.v) - labelW, barH, 4), fill: d.hl ? 'var(--hl)' : 'var(--neutral)' }, svg);
+    el('text', { x: sx(d.v) + 8, y: y + barH / 2 + 7, 'font-size': 20, fill: '#191919', 'font-weight': 700 }, svg, fmt(d.v));
+    const hit = el('rect', { x: labelW, y: y - gap / 2, width: plotW + valW, height: barH + gap, fill: 'transparent' }, svg);
+    hover(hit, p, `<b>${d.label}</b><br>${fmt(d.v)} dos itens falharam`);
+  });
+  dataTable(box, ['Faixa prevista', '% falha real'], RISCO.map(d => [d.label, fmt(d.v)]));
+})();
+
+/* ===== navegação ===== */
+const slides = [...document.querySelectorAll('.slide')];
+let cur = 0;
+slides.forEach((s, i) => { const pn = s.querySelector('.pageno'); if (pn) pn.textContent = (i + 1) + ' / ' + slides.length; });
+function go(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+  document.getElementById('progress').style.width = ((cur + 1) / slides.length * 100) + '%';
+  history.replaceState(null, '', '#' + (cur + 1));
+  hideTip();
+}
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(slides.length - 1);
+  else if (e.key === 'f' || e.key === 'F') toggleFs();
+});
+document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('next').onclick = () => go(cur + 1);
+function toggleFs() { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+document.getElementById('fs').onclick = toggleFs;
+function fit() { const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720); document.getElementById('stage').style.transform = `scale(${s})`; }
+window.addEventListener('resize', fit); fit();
+go(Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+</script>
+</body>
+</html>

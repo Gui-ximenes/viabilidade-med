@@ -1,0 +1,16 @@
+# Dados brutos e grandes: baixar de novo (ver LEIAME.md de cada pasta)
+dados_repo/*
+!dados_repo/LEIAME.md
+dados_iniciais/*.csv
+dados_api/*.parquet
+coleta/bruto/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+{
+  "descricao": "Forma farmacêutica por regras. Texto normalizado (sem acento, minúsculo). Testa primeiro a unidade_medida, depois descricao_resumida, depois descricao_detalhada; em cada texto vale a primeira regra que casar, na ordem abaixo.",
+  "ordem": ["INJETAVEL", "COMPRIMIDO", "CAPSULA", "TOPICO", "LIQUIDO"],
+  "regras": {
+    "INJETAVEL": "injet|ampola|frasco[- ]?ampola|\\bf/a\\b|\\bamp\\b|seringa preench|intraven|intramusc|subcutan|\\bsol(ucao)? inj|liofiliz|\\bev\\b|\\bim\\b",
+    "COMPRIMIDO": "comprimid|\\bcomp\\b|\\bcpr?\\b|drage",
+    "CAPSULA": "capsul|\\bcaps?\\b",
+    "TOPICO": "creme|pomada|\\bgel\\b|locao|colirio|oftalm|bisnaga|transderm|adesivo|nasal|vaginal|supositor|xampu|shampoo|topic|uso externo|dermat",
+    "LIQUIDO": "xarope|suspens|solucao oral|\\bgotas\\b|\\bgts\\b|elixir|emulsao|flaconete|\\bfrasco\\b|\\bml\\b|mililitro"
+  },
+  "padrao": "OUTRA"
+}
