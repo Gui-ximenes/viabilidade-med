@@ -1,0 +1,80 @@
+{
+  "compra": {
+    "cnpj_orgao": "46374500000194",
+    "uf": "SP",
+    "esfera": "E",
+    "poder": "E",
+    "srp": false,
+    "modo_disputa": "Aberto-Fechado",
+    "amparo_legal_codigo": "1",
+    "valor_total_estimado": 24294.6,
+    "data_publicacao": "2026-07-02T18:39:23",
+    "data_abertura_propostas": "2026-07-07T08:00:00",
+    "data_encerramento_propostas": "2026-07-20T18:00:00",
+    "n_itens": 5,
+    "soma_valor_itens": 24294.6,
+    "orcamento_sigiloso": false
+  },
+  "itens": [
+    {
+      "descricao": "Clonazepam concentração: 0,25, forma farmaceutica: comprimido sublingual",
+      "descricao_detalhada": null,
+      "unidade_medida": "Comprimido",
+      "quantidade": 1080.0,
+      "valor_unitario_estimado": 0.29,
+      "valor_total": 313.2,
+      "beneficio": "Participação exclusiva para ME/EPP",
+      "criterio_julgamento": "Menor preço",
+      "margem_preferencia": false,
+      "percentual_margem": null
+    },
+    {
+      "descricao": "Clonidina Cloridrato concentração: 0,2",
+      "descricao_detalhada": null,
+      "unidade_medida": "Comprimido",
+      "quantidade": 360.0,
+      "valor_unitario_estimado": 0.4,
+      "valor_total": 144.0,
+      "beneficio": "Participação exclusiva para ME/EPP",
+      "criterio_julgamento": "Menor preço",
+      "margem_preferencia": false,
+      "percentual_margem": null
+    },
+    {
+      "descricao": "Oxcarbazepina dosagem: 60, apresentação: suspensão oral",
+      "descricao_detalhada": null,
+      "unidade_medida": "Mililitro",
+      "quantidade": 7200.0,
+      "valor_unitario_estimado": 0.69,
+      "valor_total": 4968.0,
+      "beneficio": "Participação exclusiva para ME/EPP",
+      "criterio_julgamento": "Menor preço",
+      "margem_preferencia": false,
+      "percentual_margem": null
+    },
+    {
+      "descricao": "Oxcarbazepina dosagem: 600",
+      "descricao_detalhada": null,
+      "unidade_medida": "Comprimido",
+      "quantidade": 1260.0,
+      "valor_unitario_estimado": 5.54,
+      "valor_total": 6980.4,
+      "beneficio": "Participação exclusiva para ME/EPP",
+      "criterio_julgamento": "Menor preço",
+      "margem_preferencia": false,
+      "percentual_margem": null
+    },
+    {
+      "descricao": "Venlafaxina composição: sal cloridrato, concentração: 150",
+      "descricao_detalhada": null,
+      "unidade_medida": "Cápsula",
+      "quantidade": 900.0,
+      "valor_unitario_estimado": 13.21,
+      "valor_total": 11889.0,
+      "beneficio": "Participação exclusiva para ME/EPP",
+      "criterio_julgamento": "Menor preço",
+      "margem_preferencia": false,
+      "percentual_margem": null
+    }
+  ]
+}

@@ -5,6 +5,11 @@ dados_iniciais/*.csv
 dados_api/*.parquet
 coleta/bruto/
 
+# Logs e saídas dos scripts
+*.out
+*.err
+coleta/*.log
+
 # Python
 __pycache__/
 *.pyc

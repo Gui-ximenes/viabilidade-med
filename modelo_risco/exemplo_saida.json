@@ -1,0 +1,54 @@
+[
+  {
+    "item": 1,
+    "aplica": true,
+    "risco_falha": 0.3078,
+    "faixa_falha": "medio",
+    "risco_deserto": 0.2243,
+    "faixa_deserto": "alto",
+    "produto": "clonazepam|COMPRIMIDO",
+    "avisos": []
+  },
+  {
+    "item": 2,
+    "aplica": true,
+    "risco_falha": 0.5369,
+    "faixa_falha": "alto",
+    "risco_deserto": 0.7861,
+    "faixa_deserto": "alto",
+    "produto": "clonidina|COMPRIMIDO",
+    "avisos": []
+  },
+  {
+    "item": 3,
+    "aplica": true,
+    "risco_falha": 0.2415,
+    "faixa_falha": "medio",
+    "risco_deserto": 0.1304,
+    "faixa_deserto": "medio",
+    "produto": "oxcarbazepina|LIQUIDO",
+    "avisos": [
+      "sem preço de referência para este produto e unidade"
+    ]
+  },
+  {
+    "item": 4,
+    "aplica": true,
+    "risco_falha": 0.238,
+    "faixa_falha": "medio",
+    "risco_deserto": 0.2077,
+    "faixa_deserto": "medio",
+    "produto": "oxcarbazepina|COMPRIMIDO",
+    "avisos": []
+  },
+  {
+    "item": 5,
+    "aplica": true,
+    "risco_falha": 0.2031,
+    "faixa_falha": "medio",
+    "risco_deserto": 0.1711,
+    "faixa_deserto": "medio",
+    "produto": "venlafaxina|CAPSULA",
+    "avisos": []
+  }
+]

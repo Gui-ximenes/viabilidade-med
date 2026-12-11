@@ -1,0 +1,5 @@
+# Python 3.12. Versões usadas no treino; a nota só é garantida igual com estas.
+pandas==3.1.2
+numpy>=2.0
+lightgbm==4.7.0
+pyarrow>=20
