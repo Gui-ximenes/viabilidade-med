@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar ETP: apresentação</title>
+<style>
+:root{--ink:#14202e;--mut:#5a6672;--acc:#0b5fff;--bg:#0f1c2e;--warn:#e8590c;--ok:#18794e;--bad:#b42318;--soft:#f7f9fb;--line:#dfe4ea}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#d9dee5}
+.slide{display:none;position:absolute;inset:0;margin:auto;width:min(100vw,177.78vh);height:min(100vh,56.25vw);background:#fff;padding:5% 6% 6%;overflow:hidden}
+.slide.on{display:flex;flex-direction:column;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(.6vw)}to{opacity:1;transform:none}}
+.slide.dark{background:var(--bg);color:#fff}
+h1{font-size:4.2vw;margin:0 0 1.2vw;line-height:1.1}h2{font-size:3vw;margin:0 0 2vw;line-height:1.15;max-width:85%}
+p,li{font-size:1.75vw;line-height:1.4;margin:0}ul{margin:.5vw 0 0 2vw;padding:0}li{margin:.5vw 0}
+.dark p{color:#c9d4e3}.sub{color:var(--mut)}.dark .sub{color:#aebcd0}
+.kick{font-size:1.15vw;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:.6vw}
+.dark .kick{color:#8ab4ff}
+.grid{display:grid;gap:1.4vw}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:1.4vw 1.6vw;background:var(--soft)}
+.kpi b{display:block;font-size:3.4vw;line-height:1.1;color:var(--acc)}.kpi span{display:block;font-size:1.4vw;color:var(--mut);margin-top:.5vw;line-height:1.35}
+.kpi.w b{color:var(--warn)}.kpi.g b{color:var(--ok)}
+.kpi.xl b{font-size:4.6vw}
+.dark .kpi{background:#18283d;border-color:#2a3d57}.dark .kpi span{color:#aebcd0}.dark .kpi b{color:#6ea2ff}.dark .kpi.w b{color:#ff8a4c}
+table{border-collapse:collapse;width:100%;font-size:1.5vw}th,td{padding:.8vw 1vw;border-bottom:1px solid #e2e6ea;text-align:left}th{background:#f1f3f6}
+.pill{display:inline-block;padding:.2vw .9vw;border-radius:99px;background:#e8f0ff;color:var(--acc);font-weight:700;font-size:1.3vw}
+.note{border-left:.5vw solid var(--warn);background:#fff5ec;padding:1vw 1.4vw;font-size:1.5vw;border-radius:6px}
+.dark .note{background:#2a2218;color:#ffd9c2}
+.bar{height:1.9vw;background:#e8ecf0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.dark .bar{background:#22344d}
+.row{display:flex;gap:1.2vw;align-items:center}.grow{flex:1}
+.brow{margin:.75vw 0}.brow .lb{width:26%;font-size:1.5vw}.brow .vl{width:9%;font-size:1.7vw;text-align:right;font-weight:700}
+.brow.avg .lb,.brow.avg .vl{color:var(--mut);font-style:italic}
+.foot{position:absolute;left:6%;right:6%;bottom:2.4%;display:flex;justify-content:space-between;gap:2vw;font-size:1.05vw;color:#8a95a1}
+.dark .foot{color:#7f90a8}
+.brand{position:absolute;top:1.6%;right:3.2%;background:#fff;border-radius:.5vw;padding:.25vw .5vw;height:5vw;display:flex;align-items:center;box-shadow:0 0 0 1px #e2e6ea}.brand img{height:4.4vw}
+.cover{position:absolute;right:7%;top:50%;transform:translateY(-50%);background:#fff;border-radius:1.6vw;padding:2.2vw 2.6vw}.cover img{height:30vw;display:block}
+.hint{position:fixed;left:10px;top:8px;font-size:12px;color:#556;z-index:10;background:#ffffffcc;padding:3px 8px;border-radius:6px}
+aside{display:none}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#111;color:#f3f3f3;padding:14px 22px;font-size:17px;line-height:1.45;display:none;z-index:9;border-top:3px solid var(--acc)}
+#notes b{color:#8ab4ff}
+#prog{position:fixed;left:0;top:0;height:4px;background:var(--acc);z-index:11;transition:width .3s}
+/* frase de impacto */
+.punch{font-size:2.3vw;font-weight:700;line-height:1.3;margin-top:auto}
+.punch em{font-style:normal;color:var(--acc)}.dark .punch em{color:#6ea2ff}
+/* jornada */
+.journey{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:.8vw}
+.journey .st{border:1px solid var(--line);border-radius:12px;padding:1.4vw;background:var(--soft);text-align:center}
+.journey .st .ic{font-size:3vw;display:block;margin-bottom:.4vw}
+.journey .st b{display:block;font-size:1.7vw}.journey .st span{font-size:1.3vw;color:var(--mut)}
+.journey .st.bad{background:#fff5ec;border-color:#f6c9a8}.journey .st.bad b{color:var(--warn)}
+.journey .ar{align-self:center;font-size:2.2vw;color:#9aa5b1}
+/* sinais */
+.sig{border:1px solid var(--line);border-radius:12px;padding:1.4vw 1.6vw;background:#fff;display:flex;flex-direction:column}
+.sig h3{font-size:1.8vw;margin:0 0 .3vw}.sig .x{font-size:3.6vw;font-weight:800;color:var(--warn);line-height:1}
+.sig .x small{font-size:1.4vw;color:var(--mut);font-weight:600;margin-left:.4vw}
+.sig .mini{margin-top:1vw}.sig .mini .row{margin:.5vw 0}.sig .mini .lb{width:44%;font-size:1.25vw;color:var(--mut)}.sig .mini .vl{width:16%;font-size:1.4vw;font-weight:700;text-align:right}
+.sig .mini .bar{height:1.3vw}
+.sig .src{font-size:1.05vw;color:#8a95a1;margin-top:auto;padding-top:.8vw}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw}
+.step{border:1px solid var(--line);border-radius:12px;padding:1.3vw;background:var(--soft);position:relative}
+.step .n{width:2.6vw;height:2.6vw;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:1.4vw;display:flex;align-items:center;justify-content:center;margin-bottom:.8vw}
+.step .tag{display:inline-block;font-size:1vw;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.15vw .6vw;border-radius:6px;margin-bottom:.6vw}
+.t-ia{background:#efe9ff;color:#5b3fd0}.t-code{background:#e8f0ff;color:var(--acc)}.t-reg{background:#e7f6ee;color:var(--ok)}
+.step b{display:block;font-size:1.7vw;margin-bottom:.4vw}.step span{font-size:1.35vw;color:var(--mut);line-height:1.35;display:block}
+/* síntese com fonte */
+.synth{background:#18283d;border:1px solid #2a3d57;border-radius:12px;padding:1.6vw 1.8vw}
+.synth p{color:#fff;font-size:1.75vw}
+.ref{display:inline-flex;align-items:center;justify-content:center;width:1.6vw;height:1.6vw;border-radius:50%;background:#2b4a75;color:#cfe0ff;font-size:1vw;font-weight:700;vertical-align:.25vw}
+.fontes{margin-top:1.2vw;border-top:1px solid #2a3d57;padding-top:1vw;display:grid;gap:.6vw;font-size:1.3vw;color:#aebcd0}
+.rule{font-size:1.7vw;margin:.9vw 0;color:#ffb4a6}.rule.ok{color:#7be0a9;font-weight:700}
+/* escada */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;align-items:end}
+.dg{border-radius:12px 12px 0 0;padding:1.2vw;color:#fff}
+.dg b{display:block;font-size:1.55vw}.dg span{font-size:1.2vw;opacity:.9;display:block;margin-top:.3vw}
+.dg em{font-style:normal;font-size:1.05vw;font-weight:700;display:inline-block;margin-top:.6vw;padding:.1vw .6vw;border-radius:99px;background:#ffffff33}
+/* fases */
+.fase{border:1px solid var(--line);border-radius:12px;padding:1.4vw 1.6vw;background:var(--soft)}
+.fase .pr{font-size:2.6vw;font-weight:800;color:var(--acc);line-height:1.1}.fase .pr small{font-size:1.3vw;color:var(--mut);font-weight:600}
+.fase h3{font-size:1.6vw;margin:0 0 .6vw}.fase span{display:block;font-size:1.3vw;color:var(--mut);margin-top:.6vw;line-height:1.35}
+.fase.med{border-color:#9cbcff;background:#f2f6ff}
+.chip{display:inline-block;border:1px solid #2a3d57;background:#18283d;border-radius:99px;padding:.4vw 1vw;font-size:1.25vw;color:#cfe0ff;margin:.3vw .4vw 0 0}
+.chip b{color:#fff}
+@media print{.slide{display:flex!important;position:relative;page-break-after:always;width:100%;height:100vh}#notes,.hint,#prog{display:none!important}.bar i{width:var(--w)!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="hint">← → navegar · N notas do apresentador · F tela cheia</div>
+
+<!-- 1 CAPA -->
+<section class="slide dark on"><div class="cover"></div>
+<div style="margin:auto 0">
+<span class="pill">Radar ETP, by sondaplan</span>
+<h1 style="margin-top:1.4vw;max-width:58%">Este item de medicamento vai atrair fornecedores?</h1>
+<p style="font-size:2.1vw;max-width:55%">Antes de publicar o edital, o agente de contratação vê quais itens podem ficar <b style="color:#fff">desertos ou fracassados</b>, com o histórico real do PNCP.</p>
+<p style="font-size:1.4vw;margin-top:2.4vw;color:#8ea3bf">Time 10 · Hackathon Futures · 11/12/2026</p>
+</div>
+<aside><b>[20 s]</b> Boa tarde, somos o time 10. Vou mostrar o Radar ETP: uma ferramenta que avisa o agente de contratação, antes de publicar o edital de medicamentos, quais itens têm risco de dar errado. Tudo o que vou mostrar usa dados reais e públicos do PNCP.</aside>
+</section>
+
+<!-- 2 PROBLEMA -->
+<section class="slide"><div class="brand"></div>
+<div class="kick">O problema</div>
+<h2>7 em cada 10 pregões de remédio de prefeitura têm algum item que falha</h2>
+<div class="grid g3">
+<div class="kpi w xl"><b>71%</b><span>dos pregões de medicamentos de prefeituras têm item deserto ou fracassado</span></div>
+<div class="kpi w xl"><b>1 em 7</b><span>itens de prefeitura falham (15,5%). Nos estados, 1 em 3 (32,7%)</span></div>
+<div class="kpi xl"><b>98 dias</b><span>de mediana até o órgão recontratar o item que falhou</span></div>
+</div>
+<p class="punch">Enquanto isso, <em>o posto de saúde fica sem o remédio.</em></p>
+<div class="foot"><span>Fontes: dados abertos Compras.gov.br/PNCP, pregões de mar–jul/2026 (720 municipais, 31 mil itens); amostra API PNCP de 303 pregões, coleta em 11/12/2026</span><span></span></div>
+<aside><b>[40 s]</b> Nos dados oficiais de março a julho, 71% dos pregões de medicamentos de prefeituras tiveram pelo menos um item deserto ou fracassado. Item a item, é 1 em cada 7 nas prefeituras e 1 em cada 3 nos estados. Na nossa amostra pela API, que cobre outros portais, deu 12,9%, na mesma faixa. Quando o item falha, o órgão leva em mediana 98 dias para recontratar. Nesse tempo, o posto fica sem o remédio.</aside>
+</section>
+
+<!-- 3 CUSTO -->
+<section class="slide dark"><div class="brand"></div>
+<div class="kick">Quanto custa</div>
+<h2>Trabalho refeito e dinheiro de remédio que não vira compra</h2>
+<div class="grid g3">
+<div class="kpi xl"><b style="font-size:3.7vw">12–16 mil</b><span>pregões de remédio por ano com item que falha, no país</span></div>
+<div class="kpi w xl"><b style="font-size:3.7vw">R$ 90–200 mi</b><span>por ano só para refazer essas compras</span></div>
+<div class="kpi w xl"><b style="font-size:3.7vw">R$ 0,9–1,7 bi</b><span>por ano em itens que falharam, só no Compras.gov.br (1/3 dos pregões)</span></div>
+</div>
+<div style="margin-top:2vw"><p class="sub" style="font-size:1.3vw;margin-bottom:.4vw">Outros estudos confirmam:</p>
+<span class="chip"><b>INCA</b> 46% dos itens fracassados (2018–22)</span><span class="chip"><b>HC-UFPE</b> 24% na ampla × 55% exclusiva ME/EPP</span><span class="chip"><b>HCPA</b> 75% das compras após o fracasso saíram mais caras</span><span class="chip"><b>CNM</b> falta de remédio básico em 65% dos municípios</span></div>
+<div class="foot"><span>Estimativas: ~1.960 pregões/mês no PNCP × 52–68% com falha; R$ 7,6–12,8 mil por processo refeito (CGU); valor anualizado de mar–jul/2026, aparando erros de digitação</span><span></span></div>
+<aside><b>[40 s]</b> No país, estimamos de 12 a 16 mil pregões de remédio por ano com item que falha. Usando o custo operacional da CGU, de 7,6 a 12,8 mil reais por processo refeito, são de 90 a 200 milhões por ano só para refazer. E, só no Compras.gov.br, que é um terço dos pregões, de 0,9 a 1,7 bilhão por ano de remédio planejado que não virou compra naquele pregão. Outros estudos mostram o mesmo: no INCA, 46% dos itens fracassaram; no HCPA, três de cada quatro compras feitas depois do fracasso saíram mais caras.</aside>
+</section>
+
+<!-- 4 QUEM SOFRE -->
+<section class="slide"><div class="brand"></div>
+<div class="kick">Quem sofre</div>
+<h2>O agente de contratação define preço e quantidade sem saber se o mercado vai responder</h2>
+<div class="journey">
+<div class="st"><span class="ic">📝</span><b>Monta o ETP</b><span>dezenas de itens</span></div><div class="ar">→</div>
+<div class="st"><span class="ic">📢</span><b>Publica</b><span>sem saber o risco</span></div><div class="ar">→</div>
+<div class="st bad"><span class="ic">❌</span><b>Itens falham</b><span>desertos ou fracassados</span></div><div class="ar">→</div>
+<div class="st bad"><span class="ic">⏳</span><b>Recontrata</b><span>98 dias em mediana</span></div>
+</div>
+<p class="punch" style="font-size:2vw">Hoje é experiência e planilha. As ferramentas atuais mostram <em>quanto custa</em>, não <em>se vai dar certo</em>.</p>
+<div class="foot"><span>Público: agente de contratação e equipe do ETP nas secretarias de saúde das prefeituras</span><span></span></div>
+<aside><b>[25 s]</b> Quem sofre é o agente de contratação e a equipe do ETP na secretaria de saúde. Ele monta o estudo com dezenas de itens, publica e só descobre no resultado o que falhou. Hoje isso é experiência e planilha. As ferramentas que existem, como o Banco de Preços, mostram quanto custa, mas não dizem se a compra vai dar certo.</aside>
+</section>
+
+<!-- 5 SAÚDE -->
+<section class="slide"><div class="brand"></div>
+<div class="kick">Onde dói mais</div>
+<h2>Saúde é o setor em que mais itens falham: quase o dobro da média</h2>
+<div style="max-width:88%">
+<div class="row brow"><div class="lb"><b>Material médico</b></div><div class="grow"><div class="bar"><i style="--w:85%;background:var(--warn)"></i></div></div><div class="vl">21,2%</div></div>
+<div class="row brow"><div class="lb"><b>Serviços de saúde</b></div><div class="grow"><div class="bar"><i style="--w:79%;background:var(--warn)"></i></div></div><div class="vl">19,7%</div></div>
+<div class="row brow"><div class="lb"><b>Medicamentos</b></div><div class="grow"><div class="bar"><i style="--w:73%;background:var(--warn)"></i></div></div><div class="vl">18,3%</div></div>
+<div class="row brow avg"><div class="lb">Média de todos os setores</div><div class="grow"><div class="bar"><i style="--w:47%;background:#9aa5b1"></i></div></div><div class="vl">11,7%</div></div>
+<div class="row brow"><div class="lb">Alimentação</div><div class="grow"><div class="bar"><i style="--w:28%;background:var(--acc)"></i></div></div><div class="vl">6,9%</div></div>
+<div class="row brow"><div class="lb">Veículos e peças</div><div class="grow"><div class="bar"><i style="--w:10%;background:var(--acc)"></i></div></div><div class="vl">2,6%</div></div>
+<div class="row brow"><div class="lb">Eventos</div><div class="grow"><div class="bar"><i style="--w:6%;background:var(--acc)"></i></div></div><div class="vl">1,6%</div></div>
+</div>
+<div class="foot"><span>% de itens desertos ou fracassados entre os concluídos · API PNCP, amostra de 3.417 pregões eletrônicos de ago–set/2026, 51 mil itens</span><span></span></div>
+<aside><b>[25 s]</b> Antes de escolher medicamentos, comparamos todos os setores. Saúde lidera: material médico, serviços de saúde e medicamentos falham perto de 20%, contra 11,7% de média. Veículos e eventos quase não falham. Por isso começamos por remédio: é onde mais dói e onde o dado é mais claro.</aside>
+</section>
+
+<!-- 6 SINAIS -->
+<section class="slide"><div class="brand"></div>
+<div class="kick">Existe padrão</div>
+<h2>Três sinais aparecem antes do edital, e todos podem ser corrigidos</h2>
+<div class="grid g3">
+<div class="sig"><h3>Preço baixo demais</h3><div class="x">2,0x<small>mais falha</small></div>
+<div class="mini"><div class="row"><div class="lb">&gt;50% abaixo da mediana</div><div class="grow"><div class="bar"><i style="--w:100%;background:var(--warn)"></i></div></div><div class="vl">12,2%</div></div>
+<div class="row"><div class="lb">&gt;50% acima da mediana</div><div class="grow"><div class="bar"><i style="--w:50%;background:var(--acc)"></i></div></div><div class="vl">6,1%</div></div></div>
+<div class="src">5.544 itens com 5+ registros do mesmo remédio · API PNCP</div></div>
+<div class="sig"><h3>Item pequeno demais</h3><div class="x">15x<small>mais falha</small></div>
+<div class="mini"><div class="row"><div class="lb">Item até R$ 1 mil</div><div class="grow"><div class="bar"><i style="--w:100%;background:var(--warn)"></i></div></div><div class="vl">26,0%</div></div>
+<div class="row"><div class="lb">Item acima de R$ 100 mil</div><div class="grow"><div class="bar"><i style="--w:7%;background:var(--acc)"></i></div></div><div class="vl">1,7%</div></div></div>
+<div class="src">Medicamentos · API PNCP ago–set/2026</div></div>
+<div class="sig"><h3>Exclusivo ME/EPP</h3><div class="x">4x<small>mais falha</small></div>
+<div class="mini"><div class="row"><div class="lb">Exclusivo ME/EPP</div><div class="grow"><div class="bar"><i style="--w:100%;background:var(--warn)"></i></div></div><div class="vl">13,0%</div></div>
+<div class="row"><div class="lb">Aberto a todos</div><div class="grow"><div class="bar"><i style="--w:25%;background:var(--acc)"></i></div></div><div class="vl">3,2%</div></div></div>
+<div class="src">Itens de R$ 1–10 mil · API PNCP · HC-UFPE: 24% × 55%</div></div>
+</div>
+<div class="foot"><span>Taxas de itens desertos ou fracassados</span><span></span></div>
+<aside><b>[40 s]</b> O mais importante: a falha tem padrão, e o padrão aparece antes do edital. Primeiro, preço baixo demais: itens estimados mais de 50% abaixo da mediana histórica falham o dobro. Segundo, item pequeno demais: até mil reais, falha 15 vezes mais que acima de cem mil, porque não compensa para o fornecedor. Terceiro, exclusividade ME/EPP: com o mesmo valor, falha quatro vezes mais. Um estudo no Hospital das Clínicas da UFPE achou o mesmo: 24% contra 55%. Os três podem ser corrigidos no ETP: rever o preço, juntar itens em lote, avaliar a exclusividade.</aside>
+</section>
+
+<!-- 7 SOLUÇÃO -->
+<section class="slide"><div class="brand"></div>
+<div class="kick">A solução</div>
+<h2>IA que redige, código que calcula e confere</h2>
+<div class="steps">
+<div class="step"><div class="n">1</div><span class="tag t-ia">IA · embeddings</span><b>Busca</b><span>Itens equivalentes no PNCP, ao vivo, com a mesma unidade</span></div>
+<div class="step"><div class="n">2</div><span class="tag t-code">Python</span><b>Cálculo</b><span>Taxa de insucesso, mediana de preço e nível de risco</span></div>
+<div class="step"><div class="n">3</div><span class="tag t-reg">Regras</span><b>Fatos</b><span>Prazos, garantias e exigências dos editais, com a frase e o link</span></div>
+<div class="step"><div class="n">4</div><span class="tag t-ia">Gemma 3 local</span><b>Redação</b><span>Síntese escrita só com fatos já verificados</span></div>
+<div class="step"><div class="n">5</div><span class="tag t-code">Código</span><b>Verificação</b><span>Rejeita número inventado, fonte falsa ou afirmação de causa</span></div>
+</div>
+<p class="punch">A IA <em>sugere e redige</em>. O código <em>calcula e confere</em>. Tudo tem <em>fonte no PNCP</em>.</p>
+<div class="foot"><span>A solução completa é demonstrada em outra máquina</span><span></span></div>
+<aside><b>[35 s]</b> A solução tem cinco passos. Um: busca ao vivo no PNCP por itens equivalentes, com a mesma unidade. Dois: o Python calcula taxa de insucesso, mediana de preço e nível de risco; a IA não faz contas. Três: regras extraem prazos e exigências dos editais, guardando a frase original e o link. Quatro: uma IA local, o Gemma 3, escreve a síntese só com fatos verificados. Cinco: um verificador rejeita a síntese se tiver número inventado, fonte inexistente ou afirmação de causa. <b>Combine antes:</b> a demonstração completa roda na outra máquina.</aside>
+</section>
+
+<!-- 8 FONTE -->
+<section class="slide dark"><div class="brand"></div>
+<div class="kick">Por que confiar</div>
+<h2>Cada frase da resposta aponta para o PNCP</h2>
+<div class="grid" style="grid-template-columns:1.45fr 1fr;align-items:start">
+<div class="synth">
+<p class="sub" style="font-size:1.1vw;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8vw">Síntese do item · ilustração</p>
+<p>Dipirona 500 mg: o preço estimado está <b>abaixo da mediana</b> histórica <span class="ref">1</span>. Itens nessa faixa falharam <b>2x mais</b> <span class="ref">2</span>. Editais equivalentes exigem <b>entrega em até 5 dias</b> <span class="ref">3</span>.</p>
+<div class="fontes"><div><span class="ref">1</span> Mediana calculada em Python · itens equivalentes no PNCP ↗</div><div><span class="ref">2</span> Taxa histórica por faixa de preço · PNCP ↗</div><div><span class="ref">3</span> “…prazo de entrega de até 5 (cinco) dias…” · edital no PNCP ↗</div></div>
+</div>
+<div><p style="font-size:1.8vw;color:#fff;font-weight:700;margin-bottom:.6vw">A síntese é rejeitada se tiver:</p>
+<p class="rule">✗ número que não veio do cálculo</p><p class="rule">✗ fonte que não existe</p><p class="rule">✗ afirmação de causa</p><p class="rule ok">✓ aprovada → vai para o agente</p></div>
+</div>
+<div class="foot"><span>O PNCP não informa o motivo da falha: por isso a IA nunca afirma causa</span><span></span></div>
+<aside><b>[25 s]</b> É assim que a resposta chega ao agente: cada frase tem um número de referência, e cada referência aponta para o cálculo ou para a frase original do edital no PNCP. Se a IA escrever um número que o código não calculou, citar uma fonte que não existe ou afirmar uma causa, a síntese é rejeitada. Afirmar causa é proibido porque o PNCP não informa por que um item falhou.</aside>
+</section>
+
+<!-- 9 DEMO -->
+<section class="slide dark"><div class="brand"></div>
+<div class="kick">Validação com dado real</div>
+<h2>Auditoria cega: uma compra real de prefeitura</h2>
+<div class="grid g3">
+<div class="kpi xl"><b>276</b><span>itens do ETP do Município de Vera Cruz (SP)</span></div>
+<div class="kpi w xl"><b>46</b><span>fracassaram ou ficaram desertos (17% da compra)</span></div>
+<div class="kpi g xl"><b>32% × 17%</b><span>falha no top 25% de risco contra a média: 1,91x. 22 das 46 falhas capturadas</span></div>
+</div>
+<div class="grid g2" style="margin-top:1.6vw">
+<div class="kpi"><span style="margin:0">O modelo só viu dados até <b style="display:inline;font-size:1.4vw;color:#fff">15/10/2026</b>. A compra é posterior.</span></div>
+<div class="kpi"><span style="margin:0">Em valor: <b style="display:inline;font-size:1.4vw;color:#fff">R$ 204,2 mil</b> dos R$ 277,6 mil que falharam estavam no top 25%.</span></div>
+</div>
+<p class="punch">→ <em>Demonstração ao vivo</em></p>
+<div class="foot"><span>Caso padrão: maior compra de prefeitura do período de teste (regra fixa) · material de apoio: apresentacao.html, aba “Caso concreto”</span><span></span></div>
+<aside><b>[75 s] Fazer a demo, não ler o slide.</b> 1) Mostre a compra de Vera Cruz: 276 itens, a lista ordenada por risco, com o motivo de cada um. 2) Clique em “Revelar”: 46 itens falharam. No top 25% de risco a taxa foi de 32%, contra 17% na compra inteira. 3) Diga que o modelo só viu dados anteriores a 15/10/2026. 4) Vá para “Avalie o seu ETP”, clique em “Avaliar risco do ETP” e mostre o alerta de preço abaixo da mediana na dipirona. <b>Se perguntarem sobre outro caso:</b> mostre a tabela dos 24 casos e diga que em alguns o aviso não ajuda (lift mediano 1,04x).</aside>
+</section>
+
+<!-- 10 MERCADO -->
+<section class="slide"><div class="brand"></div>
+<div class="kick">Mercado</div>
+<h2>Começamos em remédio de prefeitura e subimos a escada</h2>
+<div class="ladder">
+<div class="dg" style="height:12vw;background:#0b5fff"><b>1. Medicamentos de prefeituras</b><span>Maior dor, melhor dado</span><em>medido</em></div>
+<div class="dg" style="height:14vw;background:#3b7bff"><b>2. Outras categorias de saúde</b><span>Material hospitalar e insumos</span><em>não medido</em></div>
+<div class="dg" style="height:16vw;background:#6a9bff"><b>3. Outros compradores</b><span>Consórcios, estados e hospitais</span><em>não medido</em></div>
+<div class="dg" style="height:18vw;background:#9dbcff;color:#14202e"><b>4. Outras áreas de compra</b><span>Qualquer item com histórico no PNCP</span><em style="background:#14202e22">não medido</em></div>
+</div>
+<div class="grid g3" style="margin-top:1.4vw">
+<div class="kpi"><b>R$ 10,2 mi</b><span>TAM: valor criado nas 5.570 prefeituras</span></div>
+<div class="kpi"><b>R$ 2,9 mi</b><span>SAM: 1.671 prefeituras de maior gasto</span></div>
+<div class="kpi"><b>R$ 87.530</b><span>SOM no ano 1, com 3% de conversão</span></div>
+</div>
+<div class="foot"><span>Premissas: 60% de adoção, 20% de itens evitáveis, 20% de custo extra por falha, 50% do valor cobrado · só o degrau 1 está medido</span><span></span></div>
+<aside><b>[35 s]</b> Em medicamentos de prefeituras, o mercado medido é pequeno de propósito: SAM de 2,9 milhões por ano e SOM de 87 mil reais no primeiro ano. É a porta de entrada. O mesmo motor vale para outras categorias de saúde, para consórcios, estados e hospitais, e para qualquer item com histórico no PNCP. Só o primeiro degrau está medido, e dizemos isso de forma direta.</aside>
+</section>
+
+<!-- 11 PREÇO -->
+<section class="slide"><div class="brand"></div>
+<div class="kick">Quem paga e quanto</div>
+<h2>A prefeitura paga por assinatura, e o preço sobe com o valor entregue</h2>
+<div class="grid g3">
+<div class="fase"><h3>1. Piloto em medicamentos</h3><div class="pr">R$ 1–3 mil <small>/ano</small></div><span>Alerta de risco por item. Valor <b>medido</b>: itens fracassados evitados</span></div>
+<div class="fase med"><h3>2. Plano completo</h3><div class="pr">R$ 8–15 mil <small>/ano</small></div><span>Mais categorias + síntese com fonte. Valor <b>a medir</b>: horas do agente no ETP</span></div>
+<div class="fase"><h3>3. Consórcio ou estado</h3><div class="pr">R$ 40–100 mil <small>/ano</small></div><span>Vários municípios, acesso por API. Valor: escala</span></div>
+</div>
+<div class="grid g2" style="margin-top:1.4vw">
+<div class="kpi"><b>R$ 12,3–12,75 mil</b><span>por ano é o que prefeituras já pagam pelo Banco de Preços, que mostra preço e não risco</span></div>
+<div class="kpi"><b>R$ 136.377</b><span>por ano em itens que falham na prefeitura de maior gasto: base real da fase 1</span></div>
+</div>
+<div class="foot"><span>Usa: agente de contratação · Paga: Secretaria de Saúde ou de Administração · Canal: consórcios de saúde · faixas são hipóteses a testar</span><span></span></div>
+<aside><b>[40 s]</b> Quem usa é o agente de contratação; quem paga é a prefeitura, por assinatura anual, com os consórcios como canal. Na fase 1, só o alerta de risco: o valor medido sustenta de mil a três mil reais por ano. Na fase 2 entram outras categorias e a síntese com fonte, que economiza horas do agente: de 8 a 15 mil, na faixa do que prefeituras já pagam pelo Banco de Preços, que só mostra preço. Na fase 3, consórcios e estados pagam pela escala. As faixas são hipóteses, e o teste com clientes fecha o preço.</aside>
+</section>
+
+<!-- 12 TESTE -->
+<section class="slide"><div class="brand"></div>
+<div class="kick">Como testamos</div>
+<h2>Duas semanas com cinco prefeituras</h2>
+<div class="grid g3">
+<div class="kpi"><b>Dias 1–4</b><span><b style="display:inline;font-size:1.45vw;color:#14202e">Entrevistas.</b> Quantos itens falharam no último ano e quanto custou cada falha?</span></div>
+<div class="kpi"><b>Dias 5–9</b><span><b style="display:inline;font-size:1.45vw;color:#14202e">Backtest às cegas</b> no último edital de medicamentos de cada uma</span></div>
+<div class="kpi"><b>Dias 10–14</b><span><b style="display:inline;font-size:1.45vw;color:#14202e">Piloto pago</b> de 60 dias, com carta de intenção</span></div>
+</div>
+<div class="grid g2" style="margin-top:1.6vw">
+<div class="kpi g"><span style="margin:0"><b style="display:inline;font-size:1.6vw;color:var(--ok)">Seguimos se</b><br>3 de 5 aceitam o piloto · o top 25% de risco falha ≥ 1,3x a média · uma falha custa ≥ 20% a mais</span></div>
+<div class="kpi w"><span style="margin:0"><b style="display:inline;font-size:1.6vw;color:var(--warn)">Paramos ou mudamos se</b><br>as falhas vêm de causas fora do histórico, como falta de caixa ou habilitação</span></div>
+</div>
+<div class="foot"><span>Meta de lift do piloto: hoje a mediana é 1,04x em 24 compras</span><span></span></div>
+<aside><b>[25 s]</b> O teste tem três etapas em duas semanas. Entrevistamos cinco agentes e perguntamos quanto custa cada falha. Rodamos o Radar às cegas no último edital deles. Propomos um piloto pago de 60 dias. Seguimos se três de cinco aceitarem, se o top de risco falhar pelo menos 1,3 vez mais que a média nos editais deles e se a falha custar pelo menos 20% a mais. Hoje o lift mediano é 1,04x, então o piloto serve justamente para medir isso.</aside>
+</section>
+
+<!-- 13 DADOS -->
+<section class="slide dark"><div class="brand"></div>
+<div class="kick">Dados e limitações</div>
+<h2>De onde vem cada número, e o que ele não mostra</h2>
+<div class="grid g2">
+<div class="kpi"><span style="margin:0;font-size:1.5vw;line-height:1.55"><b style="display:inline;font-size:1.6vw;color:#fff">Fontes</b><br>
+· API pública do PNCP: 303 pregões, 9.784 itens, 149 órgãos (2024–2026), coleta em 11/12/2026<br>
+· Dados abertos Compras.gov.br/PNCP: 4.683 pregões de medicamentos, mar–set/2026<br>
+· CGU (custo do pregão), estudos INCA, HCPA, HC-UFPE e CNM</span></div>
+<div class="kpi"><span style="margin:0;font-size:1.5vw;line-height:1.55"><b style="display:inline;font-size:1.6vw;color:#fff">Limitações</b><br>
+· O PNCP não informa nº de propostas nem motivo da falha<br>
+· Sinal modesto: AUC 0,604, é alerta de revisão e não previsão firme<br>
+· Outros portais demoram a atualizar o resultado<br>
+· Custo extra por falha é premissa a validar</span></div>
+</div>
+<p class="punch" style="font-size:1.6vw">Só compras sob a Lei 14.133/2021. O Radar apoia o planejamento; não substitui a pesquisa de preços (art. 23) nem a análise jurídica do ETP. Sem dados pessoais.</p>
+<div class="foot"><span>Radar ETP</span><span></span></div>
+<aside><b>[25 s]</b> Os dados vêm da API pública do PNCP e dos dados abertos do Compras.gov.br. A limitação que mais pesa: o PNCP não informa quantas propostas cada item recebeu nem por que falhou. Por isso o sinal é modesto, AUC perto de 0,6, e tratamos como alerta de revisão. O custo extra da falha é premissa, e o teste com clientes vai medir.</aside>
+</section>
+
+<!-- 14 IA + PEDIDO -->
+<section class="slide"><div class="brand"></div>
+<div class="kick">Transparência</div>
+<h2>O que a IA fez e o que o time decidiu</h2>
+<div class="grid g3">
+<div class="kpi"><b style="font-size:2.2vw">Kiro</b><span>Escreveu o código da coleta, do cálculo e do protótipo</span></div>
+<div class="kpi"><b style="font-size:2.2vw">IAs de consulta</b><span>Exploração inicial dos dados, pesquisa de estudos e concorrentes, revisão</span></div>
+<div class="kpi g"><b style="font-size:2.2vw">Time</b><span>Problema, recorte, regras de verificação, leitura dos resultados e negócio</span></div>
+</div>
+<p class="punch"><em>Pedido:</em> 5 prefeituras para rodar o Radar no último edital de medicamentos.</p>
+<div class="foot"><span>No produto, a IA (Gemma 3 local) só redige sobre fatos que o código calculou e conferiu</span><span></span></div>
+<aside><b>[20 s]</b> Sobre uso de IA: o Kiro escreveu o código. Outras IAs ajudaram só na consulta: explorar dados, pesquisar estudos e concorrentes e revisar. As decisões foram do time: o problema, o recorte, as regras de verificação, a leitura dos resultados e o modelo de negócio. Nosso pedido é simples: cinco prefeituras que nos deixem rodar o Radar no último edital de medicamentos. Obrigado. <b>Total: cerca de 9 minutos.</b></aside>
+</section>
+
+<!-- 15 APÊNDICE -->
+<section class="slide"><div class="brand"></div>
+<div class="kick">Apêndice</div>
+<h2>Por que a IA não faz as contas</h2>
+<table>
+<thead><tr><th>Abordagem</th><th>AUC</th><th>Decisão</th></tr></thead>
+<tbody>
+<tr><td><b>Estatística</b> (taxa histórica suavizada)</td><td><b>0,604</b></td><td>Motor do score: barato e explicável</td></tr>
+<tr><td>ML (Gradient Boosting)</td><td>0,62</td><td>+0,01, não compensa a complexidade</td></tr>
+<tr><td>ML (regressão + TF-IDF)</td><td>0,59</td><td>Pior que a estatística</td></tr>
+<tr><td>RAG (itens parecidos)</td><td>0,56</td><td>Evidência para o agente, não previsão</td></tr>
+<tr><td>LLM (Gemma 3 local)</td><td>n/a</td><td>Só redige sobre fatos já calculados e verificados</td></tr>
+</tbody></table>
+<div class="note" style="margin-top:1.6vw">O PNCP não informa o número de propostas. Variáveis de vencedores e desconto (10.616 resultados) não melhoraram o modelo. O sinal é um alerta de revisão, não uma previsão firme.</div>
+<div class="foot"><span>Divisão temporal: treino até 15/10/2026, teste em itens posteriores</span><span></span></div>
+<aside><b>[se perguntarem]</b> Medimos com divisão temporal. A estatística simples empata com o Gradient Boosting, então usamos a estatística, que é auditável. O LLM entra só no fim, para redigir com fatos que o código já calculou e conferiu. O sinal é modesto, AUC perto de 0,6: é um alerta para revisão, não uma previsão.</aside>
+</section>
+
+<div id="notes"></div>
+<script>
+const LOGO="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2MzYgMTAyNCc+CjxwYXRoIGQ9J00zMCA1MjAgUTAgNTIwIDAgNDg1IFEwIDQ1OCAyMiA0NDEgTDU2MCAxMiBRNTg1IC02IDYwOCAyIFE2MzYgMTQgNjM2IDQ1IEw2MzYgNDg1IFE2MzYgNTIwIDYwMCA1MjAgWicgZmlsbD0nIzJiNmZlZScvPgo8cGF0aCBkPSdNMzAgNTIwIEw0ODAgNTIwIFE1MTUgNTIwIDUxNSA0ODUgTDUxNSAxMzAgUTUxNSA5NSA0ODAgOTUgTDQ2MiA5OCBMMjIgNDQxIFEwIDQ1OCAwIDQ4NSBRMCA1MjAgMzAgNTIwIFonIGZpbGw9JyMwYjJmZDknLz4KPHBhdGggZD0nTTMwIDUyMCBMMzE4IDUyMCBRMzUzIDUyMCAzNTMgNDg1IEwzNTMgMjU4IFEzNTMgMjIyIDMxOCAyMjIgTDMwMCAyMjcgTDIyIDQ0MSBRMCA0NTggMCA0ODUgUTAgNTIwIDMwIDUyMCBaJyBmaWxsPScjMDMxNGM3Jy8+Cjx0ZXh0IHg9JzAnIHk9JzcxOCcgZm9udC1mYW1pbHk9J0FyaWFsIEJsYWNrLEFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmJyBmb250LXdlaWdodD0nOTAwJyBmb250LXNpemU9JzIwMCcgZmlsbD0nIzBiMmZkOScgdGV4dExlbmd0aD0nNjMyJyBsZW5ndGhBZGp1c3Q9J3NwYWNpbmdBbmRHbHlwaHMnPnNvbmRhPC90ZXh0Pgo8dGV4dCB4PScxMCcgeT0nOTc1JyBmb250LWZhbWlseT0nQXJpYWwgQmxhY2ssQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYnIGZvbnQtd2VpZ2h0PSc5MDAnIGZvbnQtc2l6ZT0nMzAwJyBmaWxsPScjMmI2ZmVlJyB0ZXh0TGVuZ3RoPSc2MDAnIGxlbmd0aEFkanVzdD0nc3BhY2luZ0FuZEdseXBocyc+cGxhbjwvdGV4dD4KPC9zdmc+";
+document.querySelectorAll(".brand,.cover").forEach(b=>b.innerHTML='<img src="'+LOGO+'" alt="sondaplan">');
+const S=[...document.querySelectorAll(".slide")];
+S.forEach((s,k)=>{const f=s.querySelector(".foot");if(f&&f.lastElementChild)f.lastElementChild.textContent=(k+1)+" / "+S.length;});
+let i=0;
+const show=n=>{i=Math.max(0,Math.min(S.length-1,n));
+ S.forEach((s,k)=>{s.classList.toggle("on",k===i);s.querySelectorAll(".bar i").forEach(b=>b.style.width=k===i?"0":"0");});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>S[i].querySelectorAll(".bar i").forEach(b=>b.style.width=getComputedStyle(b).getPropertyValue("--w"))));
+ const a=S[i].querySelector("aside");document.getElementById("notes").innerHTML=a?a.innerHTML:"";
+ document.getElementById("prog").style.width=((i+1)/S.length*100)+"%";history.replaceState(null,"","#"+(i+1));};
+document.addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();show(i+1);}else if(["ArrowLeft","PageUp"].includes(e.key))show(i-1);
+ else if(e.key==="n"||e.key==="N"){const n=document.getElementById("notes");n.style.display=n.style.display==="block"?"none":"block";}
+ else if(e.key==="f"||e.key==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}});
+document.addEventListener("click",e=>{if(e.target.closest("#notes"))return;if(e.clientX>innerWidth/2)show(i+1);else show(i-1);});
+show((parseInt(location.hash.slice(1),10)||1)-1);
+</script>
+</body>
+</html>
